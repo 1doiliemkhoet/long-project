@@ -1435,7 +1435,29 @@
         showToast('Không kiểm tra được phiên đăng nhập quản trị.', 'error');
         return false;
       }
-      if (!sessionData.session) {
+
+      let needsLogin = !sessionData.session;
+      if (sessionData.session) {
+        // getSession() reads browser storage; getUser() confirms the session still exists on Auth.
+        const { data: currentUserData, error: currentUserError } = await supabaseClient.auth.getUser();
+        if (currentUserError || !currentUserData?.user) {
+          const invalidSession = currentUserError?.status === 401 ||
+            currentUserError?.status === 403 ||
+            currentUserError?.code === 'session_not_found' ||
+            currentUserError?.code === 'refresh_token_not_found';
+          if (!invalidSession) {
+            console.error('Cannot verify stored admin session:', currentUserError);
+            showToast('Không xác minh được phiên đăng nhập. Kiểm tra kết nối rồi thử lại.', 'error');
+            return false;
+          }
+          console.warn('Stored admin session is no longer valid; requesting a fresh login.', currentUserError);
+          const { error: clearError } = await supabaseClient.auth.signOut({ scope: 'local' });
+          if (clearError) console.warn('Could not clear stale local session:', clearError);
+          needsLogin = true;
+        }
+      }
+
+      if (needsLogin) {
         const credentials = await requestAdminCredentials();
         if (!credentials) return false;
         const { error: loginError } = await supabaseClient.auth.signInWithPassword(credentials);
@@ -1444,11 +1466,19 @@
           showToast('Đăng nhập thất bại. Kiểm tra email và mật khẩu.', 'error');
           return false;
         }
+
+        const { data: signedInUserData, error: signedInUserError } = await supabaseClient.auth.getUser();
+        if (signedInUserError || !signedInUserData?.user) {
+          console.error('Fresh admin session verification failed:', signedInUserError);
+          await supabaseClient.auth.signOut({ scope: 'local' });
+          showToast('Phiên đăng nhập chưa được xác minh. Vui lòng đăng nhập lại.', 'error');
+          return false;
+        }
       }
 
       const { data: isAdmin, error: roleError } = await supabaseClient.rpc('is_virgo_admin');
       if (roleError || isAdmin !== true) {
-        await supabaseClient.auth.signOut();
+        await supabaseClient.auth.signOut({ scope: 'local' });
         console.error('Admin permission check failed:', roleError);
         showToast('Tài khoản này chưa được cấp quyền quản trị Virgo.', 'error');
         return false;
