@@ -64,19 +64,23 @@ async function databaseRequest(path: string, init: RequestInit = {}) {
 
 async function isVirgoAdminRequest(req: Request): Promise<boolean> {
   const authorization = req.headers.get("authorization") ?? "";
-  const token = authorization.replace(/^Bearer\s+/i, "").trim();
+  const token = authorization.replace(/^Bearer\\s+/i, "").trim();
   if (!token || token === PUBLISHABLE_KEY || token.startsWith("sb_publishable_")) return false;
 
+  // The RPC validates auth.uid() against virgo_admin_users under RLS.
+  // Avoid auth.getUser() here: its session lookup can reject a still-valid JWT
+  // with session_not_found, while the same JWT is accepted by PostgREST/RPC.
   const userClient = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
     global: { headers: { Authorization: authorization } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: userData, error: userError } = await userClient.auth.getUser(token);
-  if (userError || !userData?.user) return false;
-
   const { data: isAdmin, error: roleError } = await userClient.rpc("is_virgo_admin");
-  return !roleError && isAdmin === true;
+  if (roleError) {
+    console.error("Admin RPC verification failed:", roleError);
+    return false;
+  }
+  return isAdmin === true;
 }
 
 function publicOrder(data: Record<string, unknown>, cancelTokenAvailable: boolean) {
