@@ -211,7 +211,7 @@ GRANT EXECUTE ON FUNCTION public.virgo_cancel_order(text, text, text) TO service
 CREATE OR REPLACE FUNCTION public.virgo_admin_update_order_status(p_order_id text, p_new_status text)
  RETURNS jsonb
  LANGUAGE plpgsql
- SECURITY DEFINER
+ SECURITY INVOKER
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
@@ -223,9 +223,7 @@ DECLARE
   v_product_id text;
   v_now_ms bigint := floor(extract(epoch from clock_timestamp()) * 1000)::bigint;
 BEGIN
-  IF auth.uid() IS NULL OR NOT EXISTS (
-    SELECT 1 FROM public.virgo_admin_users WHERE user_id = auth.uid()
-  ) THEN
+  IF auth.uid() IS NULL OR NOT coalesce(public.is_virgo_admin(), false) THEN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'admin_required';
   END IF;
 
