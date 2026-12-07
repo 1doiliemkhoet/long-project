@@ -1,0 +1,2 @@
+[functions.virgo-order-portal]
+verify_jwt = false

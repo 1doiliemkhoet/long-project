@@ -617,7 +617,7 @@
           </div>
         </div>
         <div class="text-[12px] text-[#6E6E73] hidden xl:flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Đồng bộ thời gian thực với Cửa hàng
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Đơn hàng đồng bộ trực tiếp giữa các thiết bị
         </div>
       </div>
     </div>
@@ -677,8 +677,9 @@
         </button>
       </div>
       <div class="p-6 sm:p-8">
-        <div class="flex gap-2">
-          <input id="track-order-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();searchOrderTracking();}" placeholder="Nhập mã đơn hàng (VD: VRG-123456)" class="flex-1 px-4 py-2.5 rounded-full bg-[#F5F5F7] border border-transparent focus:border-[#8B5E3C] focus:bg-white focus:outline-none text-[14px]" />
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
+          <input id="track-order-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();searchOrderTracking();}" placeholder="Mã đơn hàng (VD: VRG-1234567890)" class="min-w-0 px-4 py-2.5 rounded-full bg-[#F5F5F7] border border-transparent focus:border-[#8B5E3C] focus:bg-white focus:outline-none text-[14px]" />
+          <input id="track-phone-input" type="tel" onkeydown="if(event.key==='Enter'){event.preventDefault();searchOrderTracking();}" placeholder="Số điện thoại đặt hàng" class="min-w-0 px-4 py-2.5 rounded-full bg-[#F5F5F7] border border-transparent focus:border-[#8B5E3C] focus:bg-white focus:outline-none text-[14px]" />
           <button onclick="searchOrderTracking()" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[14px] font-medium transition-colors">Tra cứu</button>
         </div>
         <div id="track-recent-orders" class="mt-3 flex flex-wrap items-center gap-2 text-[12px] text-[#6E6E73]">
@@ -861,8 +862,12 @@
         })
       : null;
     let orderRealtimeChannel = null;
+    let productRealtimeChannel = null;
+    let productCatalogLoadError = null;
+    let isProductCatalogLoading = true;
     let adminLoginPromiseResolver = null;
     let localOrdersMigrationAttempted = false;
+    let isSubmittingCheckout = false;
     const CANCEL_WINDOW_MS = 30 * 60 * 1000;
     const ORDER_STATUSES = [
       'Chờ xác nhận',
@@ -998,3 +1003,3284 @@
             { name: 'Nâu Taupe', hex: '#8C7A6B' }
           ],
           image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+          description: 'Phom túi đứng thanh lịch từ da Saffiano cao cấp chống thấm nhẹ. Đựng vừa MacBook 14" cùng các ngăn phụ thông minh cho phụ kiện công việc.',
+          dimensions: '38 x 29 x 12 cm',
+          rating: 4.9
+        },
+        {
+          id: 'p6',
+          name: 'Thắt Lưng Da Nguyên Tấm Brass Buckle Belt',
+          category: 'Thắt lưng',
+          leatherType: 'Veg-tan Ý',
+          price: 1450000,
+          salePrice: null,
+          stock: 20,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: false,
+          colors: [
+            { name: 'Nâu Havana', hex: '#6F4327' },
+            { name: 'Đen Tuyền', hex: '#1D1D1F' }
+          ],
+          image: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=80',
+          description: 'Cắt từ phần lưng da bò Ý dày 4mm nguyên miếng không ghép lớp. Mặt khóa đồng thau nguyên khối đánh xước mờ sang trọng, bền bỉ hàng thập kỷ.',
+          dimensions: 'Bản 3.4 cm • Dài tùy chỉnh',
+          rating: 5.0
+        },
+        {
+          id: 'p7',
+          name: 'Dây Đồng Hồ Apple Watch / Classic Strap',
+          category: 'Dây đồng hồ',
+          leatherType: 'Epsom Pháp',
+          price: 750000,
+          salePrice: 620000,
+          stock: 30,
+          status: 'in_stock',
+          visible: true,
+          featured: false,
+          isNew: false,
+          colors: [
+            { name: 'Nâu Caramel', hex: '#A46A3E' },
+            { name: 'Xám Đá', hex: '#6E6E73' },
+            { name: 'Đen', hex: '#1D1D1F' }
+          ],
+          image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
+          description: 'Lót trong bằng da Zermatt chống mồ hôi chuyên dụng của Pháp. Tương thích hoàn hảo Apple Watch (40-49mm) hoặc đồng hồ truyền thống.',
+          dimensions: 'Size 20mm / 22mm / Apple Watch',
+          rating: 4.8
+        },
+        {
+          id: 'p8',
+          name: 'Bao Da MacBook Pro/Air Sleeve 14"/16"',
+          category: 'Bao da công nghệ',
+          leatherType: 'Pueblo Ý',
+          price: 1950000,
+          salePrice: null,
+          stock: 14,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: true,
+          colors: [
+            { name: 'Nâu Cognac', hex: '#8B5E3C' },
+            { name: 'Xám Than', hex: '#3A3A3C' }
+          ],
+          image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80',
+          description: 'Bảo vệ chiếc MacBook của bạn với lớp lót nỉ lông cừu Merino siêu êm và lớp ngoài da Pueblo Ý khâu tay tinh xảo. Đóng mở nam châm ẩn thanh lịch.',
+          dimensions: 'Cho MacBook 13" / 14" / 16"',
+          rating: 5.0
+        },
+        {
+          id: 'p9',
+          name: 'Ốp Lưng & Bao Da iPhone MagSafe Case',
+          category: 'Bao da công nghệ',
+          leatherType: 'Veg-tan Ý',
+          price: 890000,
+          salePrice: null,
+          stock: 22,
+          status: 'in_stock',
+          visible: true,
+          featured: false,
+          isNew: true,
+          colors: [
+            { name: 'Nâu Saddle', hex: '#8B5E3C' },
+            { name: 'Xanh Rừng', hex: '#2D4236' },
+            { name: 'Đen', hex: '#1D1D1F' }
+          ],
+          image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=80',
+          description: 'Bọc da Veg-tan Ý mỏng nhẹ, tích hợp vòng nam châm MagSafe lực hút chuẩn xác, nút bấm kim loại CNC sắc sảo và lót Microfiber chống xước.',
+          dimensions: 'iPhone 15 / 16 / 17 Pro Series',
+          rating: 4.9
+        },
+        {
+          id: 'p10',
+          name: 'Túi Clutch Cầm Tay Executive Folio',
+          category: 'Túi xách',
+          leatherType: 'Saffiano',
+          price: 2850000,
+          salePrice: 2490000,
+          stock: 10,
+          status: 'in_stock',
+          visible: true,
+          featured: false,
+          isNew: false,
+          colors: [
+            { name: 'Đen Obsidian', hex: '#1D1D1F' },
+            { name: 'Xanh Midnight', hex: '#1F2A3C' }
+          ],
+          image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80',
+          description: 'Thiết kế tối giản cho doanh nhân hiện đại. Đựng vừa tài liệu A5, điện thoại, ví, chìa khóa xe với dây đeo cổ tay tháo rời tiện dụng.',
+          dimensions: '27 x 18 x 3.5 cm',
+          rating: 4.9
+        }
+      ],
+      orders: [],
+      tickets: [],
+      reviews: [],
+      policies: [
+        {
+          id: 'pol-1',
+          title: 'Chính sách vận chuyển và giao nhận',
+          content: 'Virgo Leather Handmade hỗ trợ giao hàng toàn quốc thông qua các đối tác vận chuyển cao cấp.\n\n• Miễn phí vận chuyển cho mọi đơn hàng từ 1.000.000₫ trở lên (hoặc khi áp dụng mã FREESHIP).\n• Đơn hàng dưới 1.000.000₫ áp dụng phí đồng giá 30.000₫ toàn quốc.\n• Thời gian giao hàng: Nội thành TP.HCM & Hà Nội từ 1–2 ngày làm việc; các tỉnh thành khác từ 2–4 ngày làm việc.\n• Sản phẩm có yêu cầu khắc tên cá nhân hóa sẽ cần thêm 4–6 giờ để nghệ nhân hoàn thiện trước khi bàn giao vận chuyển.\n• Khách hàng được quyền đồng kiểm ngoại quan sản phẩm trước khi thanh toán.'
+        },
+        {
+          id: 'pol-2',
+          title: 'Chính sách thanh toán',
+          content: 'Chúng tôi cung cấp 3 phương thức thanh toán an toàn, minh bạch:\n\n1. Thanh toán khi nhận hàng (COD): Thanh toán tiền mặt trực tiếp cho nhân viên giao hàng sau khi kiểm tra sản phẩm.\n2. Chuyển khoản ngân hàng: Hỗ trợ quét mã VietQR nhanh chóng qua tài khoản Vietcombank chính thức của Virgo Leather Handmade.\n3. Thanh toán trực tuyến: Hỗ trợ thẻ ATM nội địa, thẻ Visa/Mastercard và các ví điện tử phổ biến với chuẩn mã hóa bảo mật cao.'
+        },
+        {
+          id: 'pol-3',
+          title: 'Chính sách đổi trả',
+          content: 'Sự hài lòng của khách hàng là ưu tiên hàng đầu tại Virgo Atelier.\n\n• Thời gian đổi trả: Trong vòng 14 ngày kể từ ngày nhận hàng.\n• Điều kiện áp dụng: Sản phẩm chưa qua sử dụng, còn nguyên hộp, túi vải chống bụi và phiếu bảo hành.\n• Miễn phí đổi mới 100% nếu sản phẩm có lỗi từ quá trình chế tác hoặc giao sai mẫu/màu sắc.\n• Lưu ý: Các sản phẩm đã khắc tên cá nhân hóa theo yêu cầu riêng chỉ áp dụng đổi trả khi có lỗi kỹ thuật từ xưởng.'
+        },
+        {
+          id: 'pol-4',
+          title: 'Chính sách bảo hành',
+          content: 'Mọi sản phẩm đồ da thủ công tại Virgo Leather Handmade đều đi kèm chế độ hậu mãi trọn đời:\n\n• Bảo hành đường chỉ khâu tay Saddle Stitch trọn đời sản phẩm.\n• Bảo hành 24 tháng đối với phụ kiện kim loại (khóa đồng, dây kéo YKK, nút bấm).\n• Miễn phí dịch vụ vệ sinh, dưỡng ẩm da bằng sáp ong tự nhiên và đánh bóng cạnh sơn định kỳ hàng năm tại Showroom Virgo.'
+        },
+        {
+          id: 'pol-5',
+          title: 'Chính sách bảo mật thông tin khách hàng',
+          content: 'Virgo Leather Handmade cam kết bảo mật tuyệt đối thông tin cá nhân của khách hàng.\n\n• Thông tin thu thập (Họ tên, số điện thoại, email, địa chỉ giao hàng) chỉ được sử dụng cho mục đích xử lý đơn hàng, bảo hành và chăm sóc khách hàng.\n• Chúng tôi tuyệt đối không chia sẻ, mua bán hoặc trao đổi dữ liệu khách hàng với bất kỳ bên thứ ba nào không liên quan đến quá trình vận chuyển.'
+        },
+        {
+          id: 'pol-6',
+          title: 'Hướng dẫn mua hàng',
+          content: 'Quy trình đặt mua sản phẩm thủ công tại Virgo vô cùng đơn giản:\n\nBước 1: Chọn sản phẩm yêu thích từ Cửa hàng hoặc Bộ sưu tập nổi bật.\nBước 2: Chọn màu da mong muốn, nhập nội dung khắc tên miễn phí (nếu có) và nhấn "Thêm vào giỏ hàng".\nBước 3: Mở Giỏ hàng, nhập mã ưu đãi (VIRGO10, VIP200K, FREESHIP) và nhấn "Thanh toán ngay".\nBước 4: Điền địa chỉ nhận hàng, chọn phương thức thanh toán và hoàn tất đơn hàng. Bạn sẽ nhận ngay mã đơn hàng để theo dõi tiến trình trực tuyến.'
+        },
+        {
+          id: 'pol-7',
+          title: 'Hướng dẫn sử dụng và bảo quản đồ da',
+          content: 'Để sản phẩm da thật nguyên tấm luôn bền đẹp và lên màu Patina sang trọng:\n\n• Tránh để da tiếp xúc trực tiếp với nước mưa, hóa chất, cồn hoặc ánh nắng gắt kéo dài.\n• Nếu da bị ướt, hãy thấm nhẹ bằng khăn cotton mềm và để khô tự nhiên ở nơi thoáng mát (tuyệt đối không dùng máy sấy).\n• Nên dưỡng ẩm da bằng kem dưỡng chuyên dụng (hoặc mang đến Virgo Atelier miễn phí) mỗi 3–6 tháng.\n• Khi không sử dụng túi xách, hãy nhét giấy mềm giữ phom và bảo quản trong túi vải Dustbag đi kèm.'
+        }
+      ],
+      cart: [],
+      wishlist: [],
+      currentUser: null,
+      users: [
+        {
+          id: 'u-demo',
+          name: 'Nguyễn Minh Khôi',
+          email: 'khoi.nguyen@demo.vn',
+          phone: '0912 345 678',
+          password: 'demo',
+          addresses: [
+            { id: 'addr-1', label: 'Văn phòng Q1', detail: '45 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh', isDefault: true },
+            { id: 'addr-2', label: 'Nhà riêng Thảo Điền', detail: '18 Xuân Thủy, Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh', isDefault: false }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let ui = {
+      isAdmin: false,
+      adminTab: 'overview',
+      selectedCategory: 'Tất cả',
+      searchQuery: '',
+      priceFilter: 'all',
+      leatherFilter: 'all',
+      sortBy: 'newest',
+      appliedCoupon: '',
+      activePolicyIndex: 0,
+      supportTab: 'form',
+      accountTab: 'profile',
+      adminOrderFilters: { search: '', status: 'all', date: '', value: 'all' },
+      adminProductFilters: { search: '', category: 'all', status: 'all' },
+      chatHistory: [
+        { sender: 'ai', text: 'Xin chào! Mình là trợ lý AI của Virgo Leather Handmade. Mình có thể tư vấn chọn ví da, túi xách, khắc tên miễn phí hoặc kiểm tra ưu đãi giúp bạn.' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Product data is never restored from a browser cache. Supabase is authoritative.
+          return { ...DEFAULT_STATE, ...parsed, products: [] };
+        }
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+      }
+      const fallback = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      fallback.products = [];
+      return fallback;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, products: [] }));
+      } catch (e) {
+        console.error('Lỗi lưu localStorage:', e);
+      }
+    }
+
+    function isCloudOrdersEnabled() {
+      return Boolean(supabaseClient);
+    }
+
+    function isCloudOrdersEnabled() {
+      return Boolean(supabaseClient);
+    }
+
+    function productFromCloud(row) {
+      return {
+        id: row.id, name: row.name, category: row.category,
+        leatherType: row.leather_type || '', price: Number(row.price || 0),
+        salePrice: row.sale_price == null ? null : Number(row.sale_price),
+        stock: Number(row.stock || 0),
+        status: row.status || (Number(row.stock || 0) > 0 ? 'in_stock' : 'out_of_stock'),
+        image: row.image_url || '', imageStoragePath: row.image_storage_path || null,
+        description: row.description || '', featured: Boolean(row.featured),
+        isNew: Boolean(row.is_new), visible: Boolean(row.visible),
+        colors: Array.isArray(row.colors) && row.colors.length ? row.colors : [
+          { name: 'Nâu Cognac', hex: '#8B5E3C' }, { name: 'Đen Obsidian', hex: '#1D1D1F' }
+        ],
+        dimensions: row.dimensions || 'Tiêu chuẩn Virgo Atelier', rating: Number(row.rating || 5)
+      };
+    }
+
+    function productToCloud(product) {
+      return {
+        id: product.id, name: product.name, category: product.category,
+        leather_type: product.leatherType || '', price: product.price, sale_price: product.salePrice,
+        stock: product.stock, status: product.stock > 0 ? product.status : 'out_of_stock',
+        image_url: product.image || '', image_storage_path: product.imageStoragePath || null,
+        description: product.description || '', featured: Boolean(product.featured),
+        is_new: Boolean(product.isNew), visible: Boolean(product.visible),
+        colors: Array.isArray(product.colors) ? product.colors : [],
+        dimensions: product.dimensions || '', rating: Number(product.rating || 5),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function loadProductsFromCloud({ render = true } = {}) {
+      if (!supabaseClient) throw new Error('Chưa cấu hình Supabase.');
+      isProductCatalogLoading = true; productCatalogLoadError = null;
+      if (render) refreshAllStorefront();
+      const { data, error } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+      if (error) {
+        productCatalogLoadError = error; isProductCatalogLoading = false;
+        if (render) refreshAllStorefront();
+        throw error;
+      }
+      state.products = (data || []).map(productFromCloud);
+      productCatalogLoadError = null; isProductCatalogLoading = false;
+      if (render) refreshAllStorefront();
+      return state.products;
+    }
+
+    function startProductRealtimeSync() {
+      if (!supabaseClient) return;
+      if (productRealtimeChannel) supabaseClient.removeChannel(productRealtimeChannel);
+      productRealtimeChannel = supabaseClient.channel('virgo-products-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
+          try {
+            await loadProductsFromCloud({ render: false }); refreshAllStorefront();
+            if (ui.isAdmin) renderAdminContent();
+          } catch (error) { console.error('Product realtime refresh failed:', error); }
+        })
+        .subscribe((status) => {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('Product realtime status:', status);
+        });
+    }
+
+    async function removeStoredProductImage(path) {
+      if (!path || !supabaseClient) return;
+      const { error } = await supabaseClient.storage.from('virgo-products').remove([path]);
+      if (error) console.warn('Could not remove old product image:', error);
+    }
+
+    function isValidProductImageUrl(value) {
+      if (!value) return true;
+      try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:'; }
+      catch (_) { return false; }
+    }
+    function generateOrderId() {
+      const bytes = new Uint32Array(2);
+      crypto.getRandomValues(bytes);
+      const value = (BigInt(bytes[0]) * 4294967296n + BigInt(bytes[1])) % 10000000000n;
+      return 'VRG-' + value.toString().padStart(10, '0');
+    }
+
+    function generateCancelToken() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    async function invokeOrderPortal(body) {
+      if (!isCloudOrdersEnabled()) throw new Error('Supabase chưa được cấu hình.');
+      const { data, error } = await supabaseClient.functions.invoke('virgo-order-portal', { body });
+      if (error) throw error;
+      return data;
+    }
+
+    async function insertOrderToCloud(order, cancelToken) {
+      if (!isCloudOrdersEnabled()) return { ok: false, localOnly: true };
+      try {
+        const result = await invokeOrderPortal({ action: 'create', order, cancelToken });
+        if (!result?.ok) return { ok: false, code: result?.code || 'server_error' };
+        return { ok: true };
+      } catch (error) {
+        try {
+          const response = error?.context;
+          if (response && typeof response.clone === 'function') {
+            const payload = await response.clone().json();
+            if (payload?.code) return { ok: false, code: payload.code };
+          }
+        } catch (_) { /* use generic error below */ }
+        console.error('Supabase create order failed:', error);
+        return { ok: false, error };
+      }
+    }
+
+    async function migrateLocalOrdersToCloudOnce() {
+      if (localOrdersMigrationAttempted) return;
+      localOrdersMigrationAttempted = true;
+      const localOrders = Array.isArray(state.orders) ? state.orders.filter(order => {
+        if (!order || typeof order.id !== 'string' || !/^VRG-[0-9]{6,10}$/.test(order.id)) return false;
+        const phone = String(order.phone || '').trim();
+        return phone.length >= 6 && phone.length <= 30;
+      }) : [];
+      if (localOrders.length === 0) return;
+      const rows = localOrders.map(order => ({ id: order.id, phone: String(order.phone).trim(), data: order }));
+      try {
+        for (let start = 0; start < rows.length; start += 100) {
+          const batch = rows.slice(start, start + 100);
+          const result = await invokeOrderPortal({ action: 'migrate', orders: batch });
+          if (!result?.ok) throw new Error(result?.code || 'Không thể chuyển đơn cũ lên máy chủ.');
+        }
+      } catch (error) {
+        localOrdersMigrationAttempted = false;
+        throw error;
+      }
+    }
+
+    async function loadCloudOrders() {
+      if (!isCloudOrdersEnabled()) return false;
+      await migrateLocalOrdersToCloudOnce();
+      const { data, error } = await supabaseClient
+        .from('orders')
+        .select('id, data, created_at')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      state.orders = (data || [])
+        .map(row => row.data)
+        .filter(order => order && typeof order.id === 'string');
+      saveState();
+      return true;
+    }
+
+    async function updateOrderInCloud(order) {
+      if (!isCloudOrdersEnabled()) return { ok: false, localOnly: true };
+      try {
+        const { error } = await supabaseClient
+          .from('orders')
+          .update({ data: order, updated_at: new Date().toISOString() })
+          .eq('id', order.id);
+        if (error) {
+          console.error('Supabase update order failed:', error);
+          return { ok: false, error };
+        }
+        return { ok: true };
+      } catch (error) {
+        console.error('Supabase update order network error:', error);
+        return { ok: false, error };
+      }
+    }
+
+    function requestAdminCredentials() {
+      return new Promise(resolve => {
+        adminLoginPromiseResolver = resolve;
+        document.getElementById('virgo-admin-email').value = '';
+        document.getElementById('virgo-admin-password').value = '';
+        openModal('admin-login-modal');
+        document.getElementById('virgo-admin-email').focus();
+      });
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const credentials = {
+        email: document.getElementById('virgo-admin-email').value.trim(),
+        password: document.getElementById('virgo-admin-password').value
+      };
+      closeModal('admin-login-modal');
+      if (adminLoginPromiseResolver) {
+        adminLoginPromiseResolver(credentials);
+        adminLoginPromiseResolver = null;
+      }
+    }
+
+    function cancelAdminLogin() {
+      closeModal('admin-login-modal');
+      if (adminLoginPromiseResolver) {
+        adminLoginPromiseResolver(null);
+        adminLoginPromiseResolver = null;
+      }
+    }
+
+    async function ensureVirgoAdminLogin() {
+      if (!isCloudOrdersEnabled()) {
+        showToast('Chưa cấu hình Supabase. Chưa thể mở trang quản trị an toàn.', 'error');
+        return false;
+      }
+
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) {
+        console.error('Cannot read Supabase session:', sessionError);
+        showToast('Không kiểm tra được phiên đăng nhập quản trị.', 'error');
+        return false;
+      }
+      if (!sessionData.session) {
+        const credentials = await requestAdminCredentials();
+        if (!credentials) return false;
+        const { error: loginError } = await supabaseClient.auth.signInWithPassword(credentials);
+        if (loginError) {
+          console.error('Admin login failed:', loginError);
+          showToast('Đăng nhập thất bại. Kiểm tra email và mật khẩu.', 'error');
+          return false;
+        }
+      }
+
+      const { data: isAdmin, error: roleError } = await supabaseClient.rpc('is_virgo_admin');
+      if (roleError || isAdmin !== true) {
+        await supabaseClient.auth.signOut();
+        console.error('Admin permission check failed:', roleError);
+        showToast('Tài khoản này chưa được cấp quyền quản trị Virgo.', 'error');
+        return false;
+      }
+      try {
+        await loadProductsFromCloud({ render: false });
+      } catch (error) {
+        console.error('Cannot load admin product catalog:', error);
+        showToast('Không tải được danh mục sản phẩm từ Supabase.', 'error');
+        return false;
+      }
+      return true;
+    }
+
+    async function refreshOrdersFromCloudAndRender() {
+      try {
+        await loadCloudOrders();
+        if (ui.isAdmin) {
+          renderAdminTabs();
+          renderAdminContent();
+        }
+        return true;
+      } catch (error) {
+        console.error('Không tải được đơn hàng từ Supabase:', error);
+        showToast('Không thể tải đơn hàng online. Kiểm tra kết nối Internet rồi thử tải lại.', 'error');
+        return false;
+      }
+    }
+
+    async function refreshAdminOrdersNow() {
+      const button = document.getElementById('admin-orders-refresh');
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Đang tải…';
+      }
+      const ok = await refreshOrdersFromCloudAndRender();
+      const currentButton = document.getElementById('admin-orders-refresh');
+      if (currentButton) {
+        currentButton.disabled = false;
+        currentButton.textContent = 'Làm mới đơn hàng';
+      }
+      if (ok) showToast('Đã cập nhật danh sách đơn hàng.');
+    }
+
+    function startOrderRealtimeSync() {
+      if (!isCloudOrdersEnabled()) return;
+      if (orderRealtimeChannel) supabaseClient.removeChannel(orderRealtimeChannel);
+      orderRealtimeChannel = supabaseClient
+        .channel('virgo-orders-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
+          refreshOrdersFromCloudAndRender();
+        })
+        .subscribe();
+    }
+
+    /* =====================================================================
+       2. HELPERS & UTILITIES
+       ===================================================================== */
+    function formatVND(num) {
+      return Number(num || 0).toLocaleString('vi-VN') + '₫';
+    }
+
+    function getEffectivePrice(p) {
+      return (p.salePrice && p.salePrice > 0 && p.salePrice < p.price) ? p.salePrice : p.price;
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function handleImgError(img, title) {
+      img.onerror = null;
+      const safeTitle = escapeAttr(title || (img.dataset && img.dataset.fallbackTitle) || 'Virgo Leather');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#F5F5F7"/>
+        <rect x="260" y="180" width="280" height="200" rx="28" fill="#8B5E3C" fill-opacity="0.14" stroke="#8B5E3C" stroke-width="2"/>
+        <text x="400" y="290" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#8B5E3C" text-anchor="middle">${safeTitle}</text>
+        <text x="400" y="322" font-family="Inter, sans-serif" font-size="13" fill="#6E6E73" text-anchor="middle">Virgo Leather Handmade</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const iconName = type === 'error' ? 'alert-circle' : 'check-circle-2';
+      const iconColor = type === 'error' ? 'text-red-500' : 'text-[#8B5E3C]';
+      toast.className = 'pointer-events-auto bg-white/95 backdrop-blur-xl border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.1)] rounded-full px-4 py-2.5 flex items-center gap-2.5 text-[13px] font-medium text-[#1D1D1F] transition-all duration-300';
+      toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0" stroke-width="1.8"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const btn = document.getElementById('confirm-ok-btn');
+      btn.onclick = () => {
+        closeModal('confirm-modal');
+        onConfirm();
+      };
+      openModal('confirm-modal');
+    }
+
+    function copyCoupon(code) {
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã sao chép mã ${code}`);
+      } catch (e) {
+        showToast(`Mã ưu đãi của bạn: ${code}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function formatOrderTime(d) {
+      const dateObj = d instanceof Date ? d : new Date(d);
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const mm = String(dateObj.getMinutes()).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mo = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yyyy = dateObj.getFullYear();
+      return `${hh}:${mm} ${dd}/${mo}/${yyyy}`;
+    }
+
+    function formatRemainingCountdown(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getCancelEligibility(order) {
+      if (!order) {
+        return { canCancel: false, remainingMs: 0, expired: false, reason: 'Không tìm thấy đơn hàng.' };
+      }
+      if (order.status === 'Đã hủy') {
+        return { canCancel: false, remainingMs: 0, expired: false, reason: 'Đơn hàng đã bị hủy.' };
+      }
+      if (order.status === 'Đã giao thành công') {
+        return { canCancel: false, remainingMs: 0, expired: false, reason: 'Đơn hàng đã giao thành công.' };
+      }
+      const createdAt = Number(order.createdAt || 0);
+      const elapsed = createdAt ? (Date.now() - createdAt) : (CANCEL_WINDOW_MS + 1);
+      const remainingMs = CANCEL_WINDOW_MS - elapsed;
+      if (remainingMs <= 0) {
+        return {
+          canCancel: false,
+          remainingMs: 0,
+          expired: true,
+          reason: 'Đã quá thời hạn 30 phút tự hủy đơn. Vui lòng liên hệ CSKH để được hỗ trợ.'
+        };
+      }
+      const allowedStatuses = ['Chờ xác nhận', 'Đã xác nhận'];
+      if (!allowedStatuses.includes(order.status)) {
+        return {
+          canCancel: false,
+          remainingMs: Math.max(0, remainingMs),
+          expired: false,
+          reason: `Đơn đang ở trạng thái "${order.status}", không thể tự hủy.`
+        };
+      }
+      return { canCancel: true, remainingMs, expired: false, reason: '' };
+    }
+
+    function renderCustomerCancelBlockHTML(order, source) {
+      if (isCloudOrdersEnabled() && order.cancelTokenAvailable === false && order.status !== 'Đã hủy') {
+        return `
+          <div class="mt-4 pt-3 border-t border-black/[0.06] text-[12px] text-[#6E6E73]">
+            Đơn này được tạo trước khi có mã bảo mật hủy trực tuyến. Vui lòng liên hệ CSKH nếu cần hủy.
+          </div>
+        `;
+      }
+      const elig = getCancelEligibility(order);
+      if (elig.canCancel) {
+        return `
+          <div class="mt-4 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-[12px] text-[#6E6E73]">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-[#8B5E3C] shrink-0" stroke-width="1.5"></i>
+              <span data-cancel-countdown="${order.id}" class="font-medium text-[#1D1D1F] tabular-nums">Còn ${formatRemainingCountdown(elig.remainingMs)} để hủy</span>
+            </div>
+            <button onclick="requestCustomerCancelOrder('${order.id}', '${source}')" class="px-4 py-1.5 rounded-full border border-red-200 bg-red-50/70 hover:bg-red-100 text-red-600 text-[12px] font-medium transition-colors">
+              Hủy đơn hàng
+            </button>
+          </div>
+        `;
+      }
+      if (elig.expired && order.status !== 'Đã hủy' && order.status !== 'Đã giao thành công') {
+        return `
+          <div class="mt-4 pt-3 border-t border-black/[0.06] text-[12px] text-[#6E6E73] italic flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0" stroke-width="1.5"></i>
+            <span>Đã quá thời hạn 30 phút tự hủy đơn. Vui lòng liên hệ CSKH để được hỗ trợ.</span>
+          </div>
+        `;
+      }
+      if (order.status === 'Đã hủy' && order.cancelledBy === 'Khách hàng') {
+        const cancelTimeStr = order.cancelledAt ? ` lúc ${formatOrderTime(order.cancelledAt)}` : '';
+        return `
+          <div class="mt-3 text-[12px] text-[#6E6E73]">
+            Đơn hàng đã được bạn tự hủy${cancelTimeStr}.
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    async function requestCustomerCancelOrder(orderId, source) {
+      if (!isCloudOrdersEnabled()) {
+        showConfirm(
+          'Xác nhận hủy đơn hàng',
+          `Bạn có chắc chắn muốn hủy đơn hàng ${orderId} không?`,
+          () => executeCustomerCancelOrder(orderId, source)
+        );
+        return;
+      }
+      const localOrder = state.orders.find(o => o.id === orderId);
+      const defaultPhone = localOrder?.phone || state.currentUser?.phone || document.getElementById('track-phone-input')?.value || '';
+      const phone = window.prompt('Nhập số điện thoại đã dùng khi đặt đơn: ', defaultPhone);
+      if (!phone) return;
+      const cancelToken = window.prompt('Nhập mã bảo mật hủy đơn đã được cấp sau khi đặt hàng:');
+      if (!cancelToken) return;
+      await executeCustomerCancelOrder(orderId, source, phone, cancelToken);
+    }
+
+    async function executeCustomerCancelOrder(orderId, source, phone = '', cancelToken = '') {
+      const order = state.orders.find(o => o.id === orderId);
+      if (isCloudOrdersEnabled()) {
+        try {
+          const result = await invokeOrderPortal({
+            action: 'cancel', orderId, phone, cancelToken
+          });
+          if (!result?.ok) {
+            const messages = {
+              not_found: 'Thông tin xác minh không khớp. Kiểm tra lại số điện thoại và mã hủy.',
+              expired: 'Đã quá 30 phút, không thể tự hủy đơn này.',
+              status_not_cancellable: 'Đơn đã chuyển trạng thái nên không thể tự hủy.',
+              rate_limited: 'Bạn thao tác quá nhiều lần. Hãy thử lại sau 15 phút.'
+            };
+            showToast(messages[result?.code] || 'Không thể hủy đơn. Hãy kiểm tra lại thông tin.', 'error');
+            return;
+          }
+          if (order) Object.assign(order, result.order || {});
+          await loadProductsFromCloud({ render: false });
+          await refreshOrdersFromCloudAndRender();
+          saveState();
+          refreshAllStorefront();
+          showToast(`Đã hủy đơn hàng ${orderId}.`);
+          if (source === 'track') await searchOrderTracking();
+          if (source === 'account') renderAccountModal();
+          if (ui.isAdmin) renderAdminContent();
+          return;
+        } catch (error) {
+          console.error('Customer order cancellation failed:', error);
+          showToast('Không kết nối được máy chủ hủy đơn. Chưa có thay đổi nào được lưu.', 'error');
+          return;
+        }
+      }
+      if (!order) {
+        showToast('Không tìm thấy đơn hàng cần hủy', 'error');
+        return;
+      }
+      const elig = getCancelEligibility(order);
+      if (!elig.canCancel) {
+        if (elig.expired) {
+          showToast('Đã quá thời hạn 30 phút kể từ lúc đặt hàng, không thể tự hủy. Vui lòng liên hệ CSKH.', 'error');
+        } else {
+          showToast(elig.reason || 'Không thể hủy đơn hàng này.', 'error');
+        }
+        if (source === 'track') searchOrderTracking();
+        if (source === 'account') renderAccountModal();
+        return;
+      }
+
+      order.status = 'Đã hủy';
+      order.cancelledBy = 'Khách hàng';
+      order.cancelledAt = Date.now();
+
+      // Restore inventory stock for each cancelled item
+      (order.items || []).forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock = Number(prod.stock || 0) + Number(item.qty || 0);
+          if (prod.stock > 0 && prod.status === 'out_of_stock') {
+            prod.status = 'in_stock';
+          }
+        }
+      });
+
+      saveState();
+      showToast(`Đã hủy đơn hàng ${orderId} thành công`);
+
+      // Refresh all relevant views immediately
+      renderCatalog();
+      renderFeaturedShelf();
+      renderNewArrivals();
+      if (ui.isAdmin) renderAdminContent();
+      if (!document.getElementById('track-modal').classList.contains('hidden')) {
+        renderTrackRecentOrders();
+        searchOrderTracking();
+      }
+      if (!document.getElementById('account-modal').classList.contains('hidden')) {
+        renderAccountModal();
+      }
+    }
+
+    /* =====================================================================
+       3. BRAND SYNC & HEADER CONTROLS
+       ===================================================================== */
+    function syncBrandUI() {
+      const b = state.brand;
+      document.title = `${b.name} — ${b.slogan}`;
+      document.getElementById('header-brand-name').textContent = b.shortName || b.name.split(' ')[0].toUpperCase();
+      document.getElementById('hero-brand-title').textContent = b.name;
+      document.getElementById('hero-brand-slogan').textContent = b.slogan;
+      document.getElementById('footer-brand-name').textContent = b.name;
+      document.getElementById('footer-brand-slogan').textContent = b.slogan;
+      document.getElementById('footer-address').textContent = b.address;
+      document.getElementById('footer-hotline').textContent = b.hotline;
+      document.getElementById('footer-email').textContent = b.email;
+      document.getElementById('footer-copyright-brand').textContent = b.name;
+    }
+
+    function updateHeaderBadges() {
+      const cartCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const cartBadge = document.getElementById('cart-badge');
+      cartBadge.textContent = cartCount;
+      cartBadge.classList.toggle('hidden', cartCount === 0);
+
+      const wishCount = state.wishlist.length;
+      const wishBadge = document.getElementById('wishlist-badge');
+      wishBadge.textContent = wishCount;
+      wishBadge.classList.toggle('hidden', wishCount === 0);
+
+      const avatar = document.getElementById('header-user-avatar');
+      const icon = document.getElementById('header-user-icon');
+      if (state.currentUser) {
+        const parts = state.currentUser.name.trim().split(' ');
+        avatar.textContent = parts[parts.length - 1][0].toUpperCase();
+        avatar.classList.remove('hidden');
+        icon.classList.add('hidden');
+      } else {
+        avatar.classList.add('hidden');
+        icon.classList.remove('hidden');
+      }
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('horizontal-search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('global-search-input').focus();
+      }
+    }
+
+    function clearSearchAndClose() {
+      document.getElementById('global-search-input').value = '';
+      ui.searchQuery = '';
+      document.getElementById('horizontal-search-bar').classList.add('hidden');
+      renderCatalog();
+    }
+
+    function handleSearchInput(val) {
+      ui.searchQuery = val.trim().toLowerCase();
+      if (ui.isAdmin) switchToStorefront();
+      renderCatalog();
+      if (ui.searchQuery.length > 0) {
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav-strip').classList.toggle('hidden');
+    }
+
+    function navigateStoreSection(sectionId, category = null) {
+      if (ui.isAdmin) switchToStorefront();
+      if (category) {
+        ui.selectedCategory = category;
+        renderChapterNav();
+        renderCatalog();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    /* =====================================================================
+       4. STOREFRONT RENDERING (CHAPTER NAV, SHELF, CATALOG, NEW, REVIEWS)
+       ===================================================================== */
+    function renderChapterNav() {
+      const container = document.getElementById('chapter-nav');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = ui.selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="flex items-center gap-2 px-3.5 py-2 rounded-full text-[13px] whitespace-nowrap transition-all ${
+            active
+              ? 'bg-[#8B5E3C] text-white font-medium shadow-sm'
+              : 'text-[#1D1D1F]/80 hover:bg-black/[0.05] hover:text-[#1D1D1F]'
+          }">
+            <i data-lucide="${cat.icon}" class="w-4 h-4" stroke-width="1.5"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons({ nodes: [container] });
+    }
+
+    function selectCategory(catId) {
+      ui.selectedCategory = catId;
+      renderChapterNav();
+      renderCatalog();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function applyFilters() {
+      ui.priceFilter = document.getElementById('filter-price').value;
+      ui.leatherFilter = document.getElementById('filter-leather').value;
+      ui.sortBy = document.getElementById('filter-sort').value;
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      ui.selectedCategory = 'Tất cả';
+      ui.searchQuery = '';
+      ui.priceFilter = 'all';
+      ui.leatherFilter = 'all';
+      ui.sortBy = 'newest';
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('filter-price').value = 'all';
+      document.getElementById('filter-leather').value = 'all';
+      document.getElementById('filter-sort').value = 'newest';
+      renderChapterNav();
+      renderCatalog();
+    }
+
+    function createProductCardHTML(p, isShelf = false) {
+      const effPrice = getEffectivePrice(p);
+      const isSale = p.salePrice && p.salePrice < p.price;
+      const isWish = state.wishlist.includes(p.id);
+      const outOfStock = p.status === 'out_of_stock' || p.stock <= 0;
+      const defaultColor = p.colors && p.colors[0] ? p.colors[0].name : 'Tiêu chuẩn';
+
+      return `
+        <div data-selected-color="${escapeAttr(defaultColor)}" class="${isShelf ? 'w-[285px] sm:w-[310px] shrink-0 snap-start' : ''} apple-card bg-white rounded-[24px] border border-black/[0.06] overflow-hidden flex flex-col justify-between group">
+          <div>
+            <!-- Image Area -->
+            <div class="relative aspect-[4/3] bg-[#F5F5F7] overflow-hidden cursor-pointer" onclick="openProductDetail('${p.id}')">
+              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" data-fallback-title="${escapeAttr(p.name)}" onerror="handleImgError(this)" class="product-img w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                ${isSale ? `<span class="px-2.5 py-1 rounded-full bg-[#8B5E3C] text-white text-[11px] font-medium">Ưu đãi</span>` : ''}
+                ${p.isNew ? `<span class="px-2.5 py-1 rounded-full bg-[#1D1D1F] text-white text-[11px] font-medium">Mới</span>` : ''}
+                ${outOfStock ? `<span class="px-2.5 py-1 rounded-full bg-white/90 text-[#6E6E73] text-[11px] font-medium">Hết hàng</span>` : ''}
+              </div>
+              <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Yêu thích" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 backdrop-blur-md flex items-center justify-center hover:scale-105 transition-transform">
+                <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-[#8B5E3C] text-[#8B5E3C]' : 'text-[#1D1D1F]'}" stroke-width="1.5"></i>
+              </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5">
+              <!-- Color Swatches -->
+              <div class="flex items-center justify-between mb-2.5">
+                <div class="flex items-center gap-1.5">
+                  ${(p.colors || []).map((c, idx) => `
+                    <button
+                      onclick="selectCardColor(this, '${escapeAttr(c.name)}')"
+                      title="${escapeAttr(c.name)}"
+                      style="background-color: ${c.hex}"
+                      class="w-3.5 h-3.5 rounded-full ring-1 ring-black/15 ${idx === 0 ? 'ring-2 ring-offset-2 ring-[#8B5E3C]' : ''} transition-all"
+                    ></button>
+                  `).join('')}
+                </div>
+                <span class="card-color-label text-[11px] text-[#6E6E73]">${defaultColor}</span>
+              </div>
+
+              <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-[#8B5E3C]">${p.leatherType}</p>
+              <h3 onclick="openProductDetail('${p.id}')" class="mt-1 text-[16px] font-semibold text-[#1D1D1F] leading-snug cursor-pointer hover:text-[#8B5E3C] transition-colors line-clamp-2">
+                ${p.name}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Footer Price & Quick Actions -->
+          <div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[16px] font-semibold text-[#1D1D1F]">${formatVND(effPrice)}</div>
+              ${isSale ? `<div class="text-[12px] text-[#6E6E73] line-through">${formatVND(p.price)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openProductDetail('${p.id}')" class="px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-black/[0.08] text-[12px] font-medium text-[#1D1D1F] transition-colors">
+                Xem
+              </button>
+              <button onclick="quickAddToCart('${p.id}', this)" ${outOfStock ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] disabled:opacity-40 text-white text-[12px] font-medium transition-colors">
+                Mua
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCardColor(btn, colorName) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('button').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-[#8B5E3C]'));
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-[#8B5E3C]');
+      const label = parent.parentElement.querySelector('.card-color-label');
+      if (label) label.textContent = colorName;
+      const card = btn.closest('.apple-card');
+      if (card) card.dataset.selectedColor = colorName;
+    }
+
+    function renderFeaturedShelf() {
+      const shelf = document.getElementById('featured-shelf');
+      const featured = state.products.filter(p => p.visible && p.featured);
+      shelf.innerHTML = featured.map(p => createProductCardHTML(p, true)).join('');
+      lucide.createIcons({ nodes: [shelf] });
+    }
+
+    function scrollShelf(delta) {
+      document.getElementById('featured-shelf').scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function renderCatalog() {
+      let list = state.products.filter(p => p.visible);
+
+      if (ui.selectedCategory === 'Ưu đãi') {
+        list = list.filter(p => p.salePrice && p.salePrice < p.price);
+      } else if (ui.selectedCategory !== 'Tất cả') {
+        list = list.filter(p => p.category === ui.selectedCategory);
+      }
+
+      if (ui.searchQuery) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(ui.searchQuery) ||
+          p.leatherType.toLowerCase().includes(ui.searchQuery) ||
+          p.category.toLowerCase().includes(ui.searchQuery) ||
+          p.description.toLowerCase().includes(ui.searchQuery)
+        );
+      }
+
+      if (ui.priceFilter === 'under1m') list = list.filter(p => getEffectivePrice(p) < 1000000);
+      if (ui.priceFilter === '1m-2.5m') list = list.filter(p => getEffectivePrice(p) >= 1000000 && getEffectivePrice(p) <= 2500000);
+      if (ui.priceFilter === 'over2.5m') list = list.filter(p => getEffectivePrice(p) > 2500000);
+
+      if (ui.leatherFilter !== 'all') {
+        list = list.filter(p => p.leatherType === ui.leatherFilter);
+      }
+
+      if (ui.sortBy === 'price-asc') list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+      else if (ui.sortBy === 'price-desc') list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+      else if (ui.sortBy === 'bestseller') list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      else list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+      const hasActiveFilter = ui.selectedCategory !== 'Tất cả' || ui.searchQuery || ui.priceFilter !== 'all' || ui.leatherFilter !== 'all';
+      document.getElementById('clear-filter-btn').classList.toggle('hidden', !hasActiveFilter);
+      document.getElementById('catalog-count-label').textContent = `Hiển thị ${list.length} sản phẩm`;
+      document.getElementById('catalog-heading').textContent = ui.selectedCategory === 'Tất cả' ? 'Tất cả chế tác đồ da.' : `${ui.selectedCategory} thủ công.`;
+
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('catalog-empty');
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        const title = empty.querySelector('h3');
+        const description = empty.querySelector('p');
+        const resetButton = empty.querySelector('button');
+        if (isProductCatalogLoading) {
+          if (title) title.textContent = 'Đang tải danh mục sản phẩm';
+          if (description) description.textContent = 'Virgo đang đồng bộ sản phẩm từ hệ thống.';
+          if (resetButton) resetButton.classList.add('hidden');
+        } else if (productCatalogLoadError) {
+          if (title) title.textContent = 'Không thể tải danh mục sản phẩm';
+          if (description) description.textContent = 'Kiểm tra kết nối hoặc cấu hình Supabase rồi tải lại trang.';
+          if (resetButton) resetButton.classList.add('hidden');
+        } else if (state.products.length === 0) {
+          if (title) title.textContent = 'Virgo đang cập nhật danh mục sản phẩm';
+          if (description) description.textContent = 'Các sản phẩm mới sẽ được hiển thị tại đây khi cửa hàng cập nhật.';
+          if (resetButton) resetButton.classList.add('hidden');
+        } else {
+          if (title) title.textContent = 'Không tìm thấy sản phẩm phù hợp';
+          if (description) description.textContent = 'Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm khác.';
+          if (resetButton) resetButton.classList.remove('hidden');
+        }
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(p => createProductCardHTML(p, false)).join('');
+      }
+      lucide.createIcons({ nodes: [grid] });
+    }
+
+    function renderNewArrivals() {
+      const container = document.getElementById('new-arrivals-grid');
+      const newest = state.products.filter(p => p.visible && p.isNew).slice(0, 4);
+      container.innerHTML = newest.map(p => createProductCardHTML(p, false)).join('');
+      lucide.createIcons({ nodes: [container] });
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('reviews-grid');
+      if (!state.reviews || state.reviews.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-[24px] p-10 sm:p-12 text-center border border-black/[0.05]">
+            <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] flex items-center justify-center mx-auto mb-4 text-[#6E6E73]">
+              <i data-lucide="message-square" class="w-6 h-6" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-[17px] font-semibold text-[#1D1D1F]">Chưa có đánh giá nào từ khách hàng.</h3>
+            <p class="mt-1.5 text-[14px] text-[#6E6E73] max-w-md mx-auto">Hãy là người đầu tiên chia sẻ trải nghiệm về sản phẩm thủ công của Virgo.</p>
+            <button onclick="openAccountModal('reviews')" class="mt-5 px-6 py-2.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[13px] font-medium transition-colors">
+              Viết đánh giá đầu tiên
+            </button>
+          </div>
+        `;
+        lucide.createIcons({ nodes: [container] });
+        return;
+      }
+      container.innerHTML = state.reviews.map(r => `
+        <div class="bg-white rounded-[24px] p-6 border border-black/[0.05] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-0.5 text-[#8B5E3C]">
+                ${Array(r.rating).fill('<i data-lucide="star" class="w-3.5 h-3.5 fill-[#8B5E3C]" stroke-width="1.5"></i>').join('')}
+              </div>
+              <span class="text-[11px] text-[#6E6E73]">${r.date}</span>
+            </div>
+            <p class="text-[14px] text-[#1D1D1F] leading-relaxed">"${r.comment}"</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-black/[0.05]">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[13px] font-semibold text-[#1D1D1F]">${r.author}</span>
+              <span class="inline-flex items-center gap-0.5 text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">Đã mua hàng</span>
+            </div>
+            <p class="text-[11px] text-[#6E6E73] mt-1 truncate">${r.productName}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons({ nodes: [container] });
+    }
+
+    /* =====================================================================
+       5. PRODUCT DETAIL MODAL, WISHLIST & CART
+       ===================================================================== */
+    let detailState = { productId: null, color: '', qty: 1, engraving: '' };
+
+    function openProductDetail(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      detailState = {
+        productId: p.id,
+        color: p.colors && p.colors[0] ? p.colors[0].name : 'Tiêu chuẩn',
+        qty: 1,
+        engraving: ''
+      };
+      const effPrice = getEffectivePrice(p);
+      const isSale = p.salePrice && p.salePrice < p.price;
+      const discountPct = isSale ? Math.round((1 - p.salePrice / p.price) * 100) : 0;
+      const outOfStock = p.status === 'out_of_stock' || p.stock <= 0;
+      const isWish = state.wishlist.includes(p.id);
+
+      document.getElementById('product-detail-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+          <!-- Left Image -->
+          <div>
+            <div class="rounded-[24px] overflow-hidden bg-[#F5F5F7] aspect-square">
+              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" data-fallback-title="${escapeAttr(p.name)}" onerror="handleImgError(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2.5 text-center text-[11px] text-[#6E6E73]">
+              <div class="bg-[#F5F5F7] rounded-2xl p-3">
+                <i data-lucide="pen-tool" class="w-4 h-4 mx-auto mb-1 text-[#8B5E3C]" stroke-width="1.5"></i>
+                Khắc tên miễn phí
+              </div>
+              <div class="bg-[#F5F5F7] rounded-2xl p-3">
+                <i data-lucide="shield-check" class="w-4 h-4 mx-auto mb-1 text-[#8B5E3C]" stroke-width="1.5"></i>
+                Bảo hành trọn đời
+              </div>
+              <div class="bg-[#F5F5F7] rounded-2xl p-3">
+                <i data-lucide="truck" class="w-4 h-4 mx-auto mb-1 text-[#8B5E3C]" stroke-width="1.5"></i>
+                Freeship từ 1Tr
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Configurator -->
+          <div class="flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-[12px] font-medium text-[#8B5E3C] uppercase tracking-wider">
+                <span>${p.category}</span> • <span>${p.leatherType}</span>
+              </div>
+              <h2 class="mt-2 text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#1D1D1F] leading-tight">${p.name}</h2>
+
+              <div class="mt-3 flex items-baseline gap-3">
+                <span class="text-[24px] font-semibold text-[#1D1D1F]">${formatVND(effPrice)}</span>
+                ${isSale ? `<span class="text-[15px] text-[#6E6E73] line-through">${formatVND(p.price)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C] text-[12px] font-semibold">-${discountPct}%</span>` : ''}
+              </div>
+
+              <p class="mt-2 text-[12px] ${outOfStock ? 'text-red-500' : 'text-emerald-600'} font-medium">
+                ${outOfStock ? 'Tạm hết hàng' : `Còn hàng (${p.stock} sản phẩm tại xưởng)`}
+              </p>
+
+              <!-- Color Swatches -->
+              <div class="mt-6">
+                <label class="text-[13px] font-medium text-[#1D1D1F]">Màu da: <span id="detail-color-name" class="text-[#8B5E3C]">${detailState.color}</span></label>
+                <div class="mt-2.5 flex items-center gap-3">
+                  ${(p.colors || []).map((c, idx) => `
+                    <button onclick="pickDetailColor(this, '${c.name}')" style="background-color:${c.hex}" title="${c.name}"
+                      class="w-7 h-7 rounded-full ring-1 ring-black/15 ${idx === 0 ? 'ring-2 ring-offset-2 ring-[#8B5E3C]' : ''} transition-all"></button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Free Custom Engraving -->
+              <div class="mt-6 bg-[#F5F5F7] rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-[13px] font-medium text-[#1D1D1F]">Khắc tên cá nhân hóa (Miễn phí)</label>
+                  <span class="text-[11px] text-[#6E6E73]">Tối đa 15 ký tự</span>
+                </div>
+                <input type="text" maxlength="15" oninput="updateEngravingPreview(this.value)" placeholder="VD: VIRGO hoặc 2026"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white border border-black/[0.08] text-[13px] focus:outline-none focus:border-[#8B5E3C]" />
+                <div id="engraving-preview" class="hidden mt-2.5 px-3 py-1.5 rounded-lg bg-[#8B5E3C] text-[#F4DFC8] text-[12px] font-mono tracking-[0.2em] uppercase w-fit"></div>
+              </div>
+
+              <!-- Quantity & Actions -->
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <div class="flex items-center border border-black/[0.1] rounded-full px-2 py-1">
+                  <button onclick="stepDetailQty(-1)" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center">−</button>
+                  <span id="detail-qty" class="w-8 text-center text-[14px] font-medium">1</span>
+                  <button onclick="stepDetailQty(1)" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center">+</button>
+                </div>
+                <button onclick="addDetailToCart(false)" ${outOfStock ? 'disabled' : ''} class="flex-1 px-6 py-3 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] disabled:opacity-40 text-white text-[14px] font-medium transition-colors">
+                  Thêm vào giỏ hàng
+                </button>
+                <button onclick="toggleWishlist('${p.id}'); openProductDetail('${p.id}')" class="w-11 h-11 rounded-full border border-black/[0.1] flex items-center justify-center hover:border-[#8B5E3C]">
+                  <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-[#8B5E3C] text-[#8B5E3C]' : 'text-[#1D1D1F]'}" stroke-width="1.5"></i>
+                </button>
+              </div>
+              <button onclick="addDetailToCart(true)" ${outOfStock ? 'disabled' : ''} class="mt-2.5 w-full py-2.5 rounded-full bg-[#1D1D1F] hover:bg-black/85 disabled:opacity-40 text-white text-[13px] font-medium transition-colors">
+                Mua ngay
+              </button>
+
+              <!-- Description & Specs -->
+              <div class="mt-6 pt-5 border-t border-black/[0.06] text-[13px] text-[#6E6E73] space-y-2 leading-relaxed">
+                <p>${p.description}</p>
+                <p><strong class="text-[#1D1D1F]">Kích thước:</strong> ${p.dimensions || 'Tiêu chuẩn Virgo Atelier'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal('product-detail-modal');
+    }
+
+    function pickDetailColor(btn, name) {
+      detailState.color = name;
+      document.getElementById('detail-color-name').textContent = name;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-[#8B5E3C]'));
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-[#8B5E3C]');
+    }
+
+    function updateEngravingPreview(val) {
+      detailState.engraving = val.trim();
+      const prev = document.getElementById('engraving-preview');
+      if (detailState.engraving) {
+        prev.textContent = detailState.engraving;
+        prev.classList.remove('hidden');
+      } else {
+        prev.classList.add('hidden');
+      }
+    }
+
+    function stepDetailQty(delta) {
+      detailState.qty = Math.max(1, detailState.qty + delta);
+      document.getElementById('detail-qty').textContent = detailState.qty;
+    }
+
+    function addDetailToCart(buyNow) {
+      addToCart(detailState.productId, detailState.color, detailState.engraving, detailState.qty);
+      closeModal('product-detail-modal');
+      if (buyNow) {
+        openCheckoutModal();
+      } else {
+        openCartDrawer();
+      }
+    }
+    function quickAddToCart(productId, triggerBtn = null) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p || p.stock <= 0 || p.status === 'out_of_stock') return;
+      const card = triggerBtn ? triggerBtn.closest('.apple-card') : null;
+      const color = (card && card.dataset.selectedColor) || (p.colors && p.colors[0] ? p.colors[0].name : 'Tiêu chuẩn');
+      addToCart(productId, color, '', 1);
+      showToast(`Đã thêm "${p.name}" (${color}) vào giỏ hàng`);
+    }
+
+    function addToCart(productId, color, engraving, qty) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const existing = state.cart.find(i => i.productId === productId && i.color === color && i.engraving === engraving);
+      if (existing) {
+        existing.qty += qty;
+        existing.selected = true;
+      } else {
+        state.cart.push({
+          cartId: 'c-' + Date.now() + Math.random().toString(36).slice(2, 6),
+          productId: p.id,
+          name: p.name,
+          image: p.image,
+          price: getEffectivePrice(p),
+          color,
+          engraving,
+          qty,
+          selected: true
+        });
+      }
+      saveState();
+      updateHeaderBadges();
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast('Đã xóa khỏi danh sách yêu thích');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Đã thêm vào danh sách yêu thích');
+      }
+      saveState();
+      updateHeaderBadges();
+      renderFeaturedShelf();
+      renderCatalog();
+      renderNewArrivals();
+    }
+
+    /* =====================================================================
+       6. CART DRAWER & CHECKOUT (SELECTIVE CHECKOUT)
+       ===================================================================== */
+    function getSelectedCartItems() {
+      return state.cart.filter(i => i.selected !== false);
+    }
+
+    function calculateCartTotals() {
+      const selectedItems = getSelectedCartItems();
+      const subtotal = selectedItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+      let discount = 0;
+      let shipping = subtotal >= 1000000 || subtotal === 0 ? 0 : 30000;
+      const code = ui.appliedCoupon.toUpperCase();
+
+      if (subtotal > 0) {
+        if (code === 'VIRGO10') {
+          discount = Math.round(subtotal * 0.1);
+        } else if (code === 'VIP200K') {
+          if (subtotal >= 1500000) discount = 200000;
+        } else if (code === 'FREESHIP') {
+          shipping = 0;
+        }
+      }
+      const total = Math.max(0, subtotal - discount + shipping);
+      return { subtotal, discount, shipping, total, selectedCount: selectedItems.length };
+    }
+
+    function toggleCartItemSelect(cartId) {
+      const item = state.cart.find(i => i.cartId === cartId);
+      if (!item) return;
+      item.selected = item.selected === false ? true : false;
+      saveState();
+      renderCartDrawer();
+    }
+
+    function toggleSelectAllCart(checked) {
+      state.cart.forEach(i => { i.selected = checked; });
+      saveState();
+      renderCartDrawer();
+    }
+
+    function removeSelectedCartItems() {
+      const selectedCount = getSelectedCartItems().length;
+      if (selectedCount === 0) return;
+      state.cart = state.cart.filter(i => i.selected === false);
+      saveState();
+      updateHeaderBadges();
+      renderCartDrawer();
+      showToast(`Đã xóa ${selectedCount} sản phẩm đã chọn`);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderCartDrawer() {
+      const itemsEl = document.getElementById('cart-drawer-items');
+      const footerEl = document.getElementById('cart-drawer-footer');
+
+      if (state.cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="py-16 text-center">
+            <i data-lucide="shopping-bag" class="w-10 h-10 text-[#6E6E73] mx-auto mb-3" stroke-width="1.5"></i>
+            <p class="text-[15px] font-medium text-[#1D1D1F]">Giỏ hàng đang trống</p>
+            <p class="text-[13px] text-[#6E6E73] mt-1">Khám phá các chế tác da thủ công tinh tế của Virgo.</p>
+          </div>
+        `;
+        footerEl.innerHTML = `<button onclick="closeCartDrawer()" class="w-full py-3 rounded-full bg-[#1D1D1F] text-white text-[14px] font-medium">Tiếp tục mua sắm</button>`;
+        lucide.createIcons({ nodes: [itemsEl] });
+        return;
+      }
+
+      const selectedItems = getSelectedCartItems();
+      const allSelected = state.cart.length > 0 && selectedItems.length === state.cart.length;
+
+      const toolbarHTML = `
+        <div class="flex items-center justify-between pb-3 mb-1 border-b border-black/[0.06] text-[13px]">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" ${allSelected ? 'checked' : ''} onchange="toggleSelectAllCart(this.checked)" class="w-4 h-4 rounded accent-[#8B5E3C] cursor-pointer" />
+            <span class="font-medium text-[#1D1D1F]">Chọn tất cả (${selectedItems.length}/${state.cart.length})</span>
+          </label>
+          ${selectedItems.length > 0 ? `
+            <button onclick="removeSelectedCartItems()" class="text-[12px] text-[#6E6E73] hover:text-red-500 transition-colors font-medium">
+              Xóa đã chọn
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      itemsEl.innerHTML = toolbarHTML + state.cart.map(item => {
+        const isChecked = item.selected !== false;
+        return `
+        <div class="flex items-start gap-3 pb-4 border-b border-black/[0.06] transition-opacity ${isChecked ? 'opacity-100' : 'opacity-60'}">
+          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCartItemSelect('${item.cartId}')" aria-label="Chọn ${item.name}" class="w-4 h-4 mt-7 rounded accent-[#8B5E3C] cursor-pointer shrink-0" />
+          <img src="${item.image}" alt="${item.name}" onerror="handleImgError(this)" class="w-20 h-20 rounded-2xl object-cover bg-[#F5F5F7] shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2">
+              <h4 class="text-[14px] font-semibold text-[#1D1D1F] truncate">${item.name}</h4>
+              <button onclick="removeCartItem('${item.cartId}')" class="text-[#6E6E73] hover:text-red-500">
+                <i data-lucide="trash-2" class="w-4 h-4" stroke-width="1.5"></i>
+              </button>
+            </div>
+            <p class="text-[12px] text-[#6E6E73] mt-0.5">Màu: ${item.color}</p>
+            ${item.engraving ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-[#8B5E3C]/10 text-[#8B5E3C] text-[11px] font-mono">Khắc: ${item.engraving}</span>` : ''}
+            <div class="mt-2.5 flex items-center justify-between">
+              <div class="flex items-center border border-black/[0.1] rounded-full px-1.5 py-0.5 text-[12px]">
+                <button onclick="updateCartQty('${item.cartId}', -1)" class="w-6 h-6">−</button>
+                <span class="w-6 text-center font-medium">${item.qty}</span>
+                <button onclick="updateCartQty('${item.cartId}', 1)" class="w-6 h-6">+</button>
+              </div>
+              <span class="text-[14px] font-semibold text-[#1D1D1F]">${formatVND(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      const { subtotal, discount, shipping, total, selectedCount } = calculateCartTotals();
+      footerEl.innerHTML = `
+        <div class="flex gap-2">
+          <input id="cart-coupon-input" type="text" value="${ui.appliedCoupon}" placeholder="Mã giảm giá (VIRGO10, VIP200K...)" class="flex-1 px-3.5 py-2 rounded-full bg-white border border-black/[0.1] text-[13px] focus:outline-none focus:border-[#8B5E3C]" />
+          <button onclick="applyCartCoupon()" class="px-4 py-2 rounded-full bg-[#1D1D1F] text-white text-[12px] font-medium hover:bg-[#8B5E3C] transition-colors">Áp dụng</button>
+        </div>
+        <div class="space-y-1.5 text-[13px]">
+          <div class="flex justify-between text-[#6E6E73]"><span>Tạm tính (${selectedCount} sản phẩm)</span><span>${formatVND(subtotal)}</span></div>
+          ${discount > 0 ? `<div class="flex justify-between text-[#8B5E3C]"><span>Giảm giá (${ui.appliedCoupon.toUpperCase()})</span><span>-${formatVND(discount)}</span></div>` : ''}
+          <div class="flex justify-between text-[#6E6E73]"><span>Phí vận chuyển</span><span>${selectedCount === 0 ? '0₫' : (shipping === 0 ? 'Miễn phí' : formatVND(shipping))}</span></div>
+          <div class="flex justify-between text-[16px] font-semibold text-[#1D1D1F] pt-2 border-t border-black/[0.08]"><span>Tổng cộng</span><span>${formatVND(total)}</span></div>
+        </div>
+        <button onclick="proceedSelectedCheckout()" ${selectedCount === 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] disabled:opacity-40 disabled:cursor-not-allowed text-white text-[14px] font-medium transition-colors">
+          ${selectedCount > 0 ? `Thanh toán (${selectedCount} sản phẩm)` : 'Chọn sản phẩm để thanh toán'}
+        </button>
+      `;
+      lucide.createIcons({ nodes: [itemsEl] });
+    }
+
+    function proceedSelectedCheckout() {
+      if (getSelectedCartItems().length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 sản phẩm để thanh toán', 'error');
+        return;
+      }
+      closeCartDrawer();
+      openCheckoutModal();
+    }
+
+    function updateCartQty(cartId, delta) {
+      const item = state.cart.find(i => i.cartId === cartId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.cartId !== cartId);
+      saveState();
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(cartId) {
+      state.cart = state.cart.filter(i => i.cartId !== cartId);
+      saveState();
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    function applyCartCoupon() {
+      const val = document.getElementById('cart-coupon-input').value.trim().toUpperCase();
+      if (!val) {
+        ui.appliedCoupon = '';
+        renderCartDrawer();
+        return;
+      }
+      if (['VIRGO10', 'VIP200K', 'FREESHIP'].includes(val)) {
+        const subtotal = getSelectedCartItems().reduce((s, i) => s + i.price * i.qty, 0);
+        if (val === 'VIP200K' && subtotal < 1500000) {
+          showToast('Mã VIP200K áp dụng cho đơn đã chọn từ 1.500.000₫', 'error');
+          return;
+        }
+        ui.appliedCoupon = val;
+        showToast(`Áp dụng mã ${val} thành công`);
+        renderCartDrawer();
+      } else {
+        showToast('Mã giảm giá không hợp lệ', 'error');
+      }
+    }
+
+    function openCheckoutModal() {
+      const selectedItems = getSelectedCartItems();
+      if (selectedItems.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 sản phẩm để thanh toán', 'error');
+        return;
+      }
+      const user = state.currentUser;
+      const defaultAddr = user && user.addresses.length ? (user.addresses.find(a => a.isDefault) || user.addresses[0]).detail : '';
+      const { subtotal, discount, shipping, total } = calculateCartTotals();
+
+      document.getElementById('checkout-body').innerHTML = `
+        <form onsubmit="submitCheckout(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Họ và tên *</label>
+              <input id="co-name" required type="text" value="${user ? user.name : ''}" placeholder="Nguyễn Văn A" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Số điện thoại *</label>
+              <input id="co-phone" required type="tel" value="${user ? user.phone : ''}" placeholder="0909 xxx xxx" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Email</label>
+              <input id="co-email" type="email" value="${user ? user.email : ''}" placeholder="email@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+            </div>
+            ${user && user.addresses.length ? `
+              <div class="md:col-span-2">
+                <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Chọn nhanh từ Sổ địa chỉ</label>
+                <select onchange="document.getElementById('co-address').value = this.value" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[13px] focus:outline-none">
+                  ${user.addresses.map(a => `<option value="${a.detail}" ${a.isDefault ? 'selected' : ''}>${a.label} — ${a.detail}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+            <div class="md:col-span-2">
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Địa chỉ giao hàng *</label>
+              <input id="co-address" required type="text" value="${defaultAddr}" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+            </div>
+          </div>
+
+          <!-- 3 Payment Methods -->
+          <div>
+            <label class="block text-[13px] font-semibold text-[#1D1D1F] mb-3">Phương thức thanh toán</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer border border-black/[0.1] rounded-2xl p-3.5 flex items-start gap-2.5 has-[:checked]:border-[#8B5E3C] has-[:checked]:bg-[#8B5E3C]/[0.05]">
+                <input type="radio" name="payment" value="Thanh toán khi nhận hàng (COD)" checked onchange="togglePaymentDetails(this.value)" class="mt-1 accent-[#8B5E3C]" />
+                <div>
+                  <div class="text-[13px] font-semibold text-[#1D1D1F]">Thanh toán COD</div>
+                  <div class="text-[11px] text-[#6E6E73]">Nhận hàng mới trả tiền</div>
+                </div>
+              </label>
+              <label class="cursor-pointer border border-black/[0.1] rounded-2xl p-3.5 flex items-start gap-2.5 has-[:checked]:border-[#8B5E3C] has-[:checked]:bg-[#8B5E3C]/[0.05]">
+                <input type="radio" name="payment" value="Chuyển khoản ngân hàng" onchange="togglePaymentDetails(this.value)" class="mt-1 accent-[#8B5E3C]" />
+                <div>
+                  <div class="text-[13px] font-semibold text-[#1D1D1F]">Chuyển khoản QR</div>
+                  <div class="text-[11px] text-[#6E6E73]">Vietcombank 24/7</div>
+                </div>
+              </label>
+              <label title="Chưa tích hợp cổng thanh toán" class="cursor-not-allowed opacity-50 border border-black/[0.1] rounded-2xl p-3.5 flex items-start gap-2.5">
+                <input type="radio" name="payment" value="Thanh toán trực tuyến" disabled class="mt-1" />
+                <div>
+                  <div class="text-[13px] font-semibold text-[#1D1D1F]">Thẻ / Ví điện tử</div>
+                  <div class="text-[11px] text-[#6E6E73]">Chưa hỗ trợ</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Bank transfer instructions: deliberately no fake QR image. -->
+            <div id="pay-bank-box" class="hidden mt-4 p-4 rounded-2xl bg-[#F5F5F7] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white border border-black/[0.08] shrink-0 flex items-center justify-center text-[#8B5E3C]">
+                <i data-lucide="landmark" class="w-6 h-6"></i>
+              </div>
+              <div class="text-[13px] space-y-1">
+                <p class="font-semibold text-[#1D1D1F]">Chuyển khoản Vietcombank</p>
+                <p>Số tài khoản: <strong class="text-[#8B5E3C]">0071 0088 68686</strong></p>
+                <p>Chủ tài khoản: <strong>VIRGO LEATHER HANDMADE</strong></p>
+                <p>Nội dung: <strong class="font-mono">VIRGO [Số điện thoại của bạn]</strong></p>
+                <p class="pt-1 text-[11px] text-[#6E6E73]">Vui lòng kiểm tra đúng tên người nhận trước khi chuyển tiền.</p>
+              </div>
+            </div>
+
+            <!-- Placeholder for a future payment gateway; no card details are collected here. -->
+            <div id="pay-online-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-[12px] leading-relaxed text-amber-900">
+              Thanh toán bằng thẻ hoặc ví điện tử chưa được tích hợp. Vui lòng chọn COD hoặc chuyển khoản ngân hàng. Website không yêu cầu nhập số thẻ, ngày hết hạn hay mã CVV.
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-2 text-[13px]">
+            <div class="space-y-1.5 pb-2 border-b border-black/[0.06]">
+              ${selectedItems.map(i => `
+                <div class="flex justify-between gap-2 text-[12.5px]">
+                  <span class="text-[#1D1D1F] truncate">${i.name} (${i.color}) × ${i.qty}</span>
+                  <span class="font-medium shrink-0">${formatVND(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-between"><span>Tạm tính (${selectedItems.reduce((s, i) => s + i.qty, 0)} sản phẩm)</span><span>${formatVND(subtotal)}</span></div>
+            ${discount > 0 ? `<div class="flex justify-between text-[#8B5E3C]"><span>Giảm giá</span><span>-${formatVND(discount)}</span></div>` : ''}
+            <div class="flex justify-between"><span>Vận chuyển</span><span>${shipping === 0 ? 'Miễn phí' : formatVND(shipping)}</span></div>
+            <div class="flex justify-between text-[16px] font-semibold text-[#1D1D1F] pt-2 border-t border-black/[0.08]"><span>Tổng thanh toán</span><span>${formatVND(total)}</span></div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[15px] font-medium transition-colors">
+            Xác nhận đặt hàng
+          </button>
+        </form>
+      `;
+      openModal('checkout-modal');
+    }
+
+    function togglePaymentDetails(val) {
+      document.getElementById('pay-bank-box').classList.toggle('hidden', val !== 'Chuyển khoản ngân hàng');
+      document.getElementById('pay-online-box').classList.toggle('hidden', val !== 'Thanh toán trực tuyến');
+    }
+
+    async function submitCheckout(e) {
+      e.preventDefault();
+      const selectedItems = getSelectedCartItems();
+      if (selectedItems.length === 0) {
+        showToast('Không có sản phẩm nào được chọn để đặt hàng', 'error');
+        return;
+      }
+      if (isSubmittingCheckout) return;
+      isSubmittingCheckout = true;
+      const submitButton = e.submitter || e.currentTarget.querySelector('button[type="submit"]');
+      const submitButtonText = submitButton ? submitButton.textContent : '';
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Đang gửi đơn…';
+        submitButton.classList.add('opacity-60', 'cursor-not-allowed');
+      }
+      const unlockCheckout = () => {
+        isSubmittingCheckout = false;
+        if (submitButton && submitButton.isConnected) {
+          submitButton.disabled = false;
+          submitButton.textContent = submitButtonText;
+          submitButton.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      };
+      const { discount, shipping, total } = calculateCartTotals();
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      const orderId = generateOrderId();
+      const cancelToken = isCloudOrdersEnabled() ? generateCancelToken() : null;
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      const newOrder = {
+        id: orderId,
+        date: today,
+        createdAt: now.getTime(),
+        orderTime: formatOrderTime(now),
+        customerName: document.getElementById('co-name').value.trim(),
+        phone: document.getElementById('co-phone').value.trim(),
+        email: document.getElementById('co-email').value.trim(),
+        address: document.getElementById('co-address').value.trim(),
+        paymentMethod,
+        status: 'Chờ xác nhận',
+        cancelledBy: null,
+        cancelledAt: null,
+        coupon: ui.appliedCoupon,
+        discount,
+        shippingFee: shipping,
+        total,
+        items: selectedItems.map(i => ({
+          productId: i.productId,
+          name: i.name,
+          color: i.color,
+          engraving: i.engraving,
+          qty: i.qty,
+          price: i.price
+        }))
+      };
+
+      // Khi đã cấu hình Supabase, chỉ báo đặt hàng thành công sau khi đơn được lưu online.
+      if (isCloudOrdersEnabled()) {
+        try {
+          const cloudResult = await insertOrderToCloud(newOrder, cancelToken);
+          if (!cloudResult.ok) {
+            const message = cloudResult.code === 'rate_limited'
+              ? 'Có quá nhiều yêu cầu từ thiết bị này. Vui lòng thử lại sau 15 phút.'
+              : 'Chưa lưu được đơn hàng. Giỏ hàng vẫn được giữ nguyên; vui lòng thử lại.';
+            showToast(message, 'error');
+            unlockCheckout();
+            return;
+          }
+          // Dùng thời gian nhận đơn từ server làm mốc giới hạn tự hủy 30 phút.
+          newOrder.createdAt = Date.now();
+        } catch (error) {
+          console.error('Lỗi mạng khi lưu đơn hàng:', error);
+          showToast('Không kết nối được máy chủ đơn hàng. Giỏ hàng vẫn được giữ nguyên.', 'error');
+          unlockCheckout();
+          return;
+        }
+      }
+
+      // Supabase has already reserved stock in the same transaction as order creation.
+      try {
+        await loadProductsFromCloud({ render: false });
+        await refreshOrdersFromCloudAndRender();
+      } catch (inventoryRefreshError) {
+        console.error('Could not refresh catalog after checkout:', inventoryRefreshError);
+      }
+
+      state.orders.unshift(newOrder);
+      // Keep unselected items in the cart
+      state.cart = state.cart.filter(i => i.selected === false);
+      ui.appliedCoupon = '';
+      saveState();
+      updateHeaderBadges();
+      renderCatalog();
+      renderFeaturedShelf();
+      renderNewArrivals();
+
+      unlockCheckout();
+      document.getElementById('checkout-body').innerHTML = `
+        <div class="py-8 text-center">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check" class="w-7 h-7" stroke-width="2"></i>
+          </div>
+          <h3 class="text-[22px] font-semibold text-[#1D1D1F]">Đặt hàng thành công!</h3>
+          <p class="mt-2 text-[14px] text-[#6E6E73]">Cảm ơn bạn đã tin chọn chế tác thủ công tại ${state.brand.name}.</p>
+          <div class="mt-5 inline-block px-5 py-2.5 rounded-2xl bg-[#F5F5F7] text-[14px]">
+            Mã đơn hàng: <strong class="text-[#8B5E3C] font-mono text-[16px]">${orderId}</strong>
+          </div>
+          <p class="mt-4 text-[12.5px] text-[#6E6E73] max-w-md mx-auto bg-[#F5F5F7]/80 px-4 py-2.5 rounded-2xl">
+            ${cancelToken ? 'Bạn có thể tra cứu đơn trên thiết bị khác bằng mã đơn và số điện thoại. Muốn tự hủy trong 30 phút, hãy lưu mã bảo mật dưới đây.' : 'Bạn có thể theo dõi đơn hàng tại mục Tra cứu đơn hàng.'}
+          </p>
+          ${cancelToken ? `<div class="mt-4 mx-auto max-w-md rounded-2xl border border-[#8B5E3C]/30 bg-[#8B5E3C]/[0.06] p-4 text-left"><div class="text-[12px] font-semibold text-[#8B5E3C]">MÃ BẢO MẬT HỦY ĐƠN — CHỈ HIỂN THỊ MỘT LẦN</div><div class="mt-2 flex items-center justify-between gap-2"><code class="text-[16px] sm:text-[18px] font-bold tracking-[0.12em] break-all">${cancelToken}</code><button onclick="copyCoupon('${cancelToken}')" class="shrink-0 px-3 py-2 rounded-full bg-[#8B5E3C] text-white text-[12px]">Sao chép</button></div><p class="mt-2 text-[11px] leading-relaxed text-[#6E6E73]">Không chia sẻ mã này. Virgo chỉ lưu bản băm, không thể hiển thị lại khi bạn đóng thông báo.</p></div>` : ''}
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <button onclick="closeModal('checkout-modal'); openTrackModal('${orderId}');" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[14px] font-medium hover:bg-[#704A2E]">
+              Theo dõi đơn hàng
+            </button>
+            <button onclick="closeModal('checkout-modal')" class="px-6 py-2.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[14px] font-medium hover:bg-black/10">
+              Tiếp tục mua sắm
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    /* =====================================================================
+       7. ORDER TRACKING (HORIZONTAL STEPPER)
+       ===================================================================== */
+    function renderHorizontalStepperHTML(status) {
+      if (status === 'Đã hủy') {
+        return `<div class="p-4 rounded-2xl bg-red-50 text-red-600 text-[13px] font-medium flex items-center gap-2"><i data-lucide="x-circle" class="w-4 h-4"></i> Đơn hàng này đã bị hủy.</div>`;
+      }
+      const steps = ORDER_STATUSES.slice(0, 5);
+      const currentIdx = steps.indexOf(status);
+      return `
+        <div class="overflow-x-auto no-scrollbar pb-2">
+          <div class="flex items-center justify-between min-w-[540px] relative">
+            ${steps.map((s, idx) => {
+              const done = idx <= currentIdx;
+              return `
+                <div class="flex-1 flex flex-col items-center relative">
+                  ${idx > 0 ? `<div class="absolute top-3.5 -left-1/2 w-full h-[2px] ${idx <= currentIdx ? 'bg-[#8B5E3C]' : 'bg-black/10'}"></div>` : ''}
+                  <div class="relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-semibold ${done ? 'bg-[#8B5E3C] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] border border-black/10'}">
+                    ${done ? '✓' : idx + 1}
+                  </div>
+                  <span class="mt-2 text-[11px] text-center ${done ? 'text-[#1D1D1F] font-semibold' : 'text-[#6E6E73]'}">${s}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrackRecentOrders() {
+      const container = document.getElementById('track-recent-orders');
+      if (!container) return;
+      if (!state.orders || state.orders.length === 0) {
+        container.innerHTML = `<span class="text-[#6E6E73]">Chưa có đơn hàng nào trên hệ thống. Mã đơn sẽ xuất hiện ngay sau khi bạn đặt hàng.</span>`;
+        return;
+      }
+      const recent = state.orders.slice(0, 5);
+      container.innerHTML = `
+        <span>Đơn hàng gần nhất:</span>
+        ${recent.map(o => `
+          <button onclick="quickTrack('${o.id}')" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#8B5E3C]/10 hover:text-[#8B5E3C] font-medium font-mono transition-colors">${o.id}</button>
+        `).join('')}
+      `;
+    }
+
+    function openTrackModal(prefillId = '') {
+      renderTrackRecentOrders();
+      openModal('track-modal');
+      if (prefillId) {
+        document.getElementById('track-order-input').value = prefillId;
+        const localOrder = state.orders.find(o => o.id === prefillId);
+        if (localOrder?.phone) document.getElementById('track-phone-input').value = localOrder.phone;
+        searchOrderTracking();
+      } else {
+        document.getElementById('track-order-input').value = '';
+        document.getElementById('track-phone-input').value = '';
+        document.getElementById('track-result').innerHTML = '';
+      }
+    }
+
+    function quickTrack(code) {
+      document.getElementById('track-order-input').value = code;
+      const localOrder = state.orders.find(o => o.id === code);
+      if (localOrder?.phone) document.getElementById('track-phone-input').value = localOrder.phone;
+      searchOrderTracking();
+    }
+
+    async function searchOrderTracking() {
+      const code = document.getElementById('track-order-input').value.trim().toUpperCase();
+      const phone = document.getElementById('track-phone-input').value.trim();
+      const resEl = document.getElementById('track-result');
+      if (!/^VRG-[0-9]{6,10}$/.test(code)) {
+        resEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#F5F5F7] text-center text-[14px] text-[#6E6E73]">Mã đơn hàng không đúng định dạng.</div>`;
+        return;
+      }
+
+      let order = null;
+      if (isCloudOrdersEnabled()) {
+        if (phone.replace(/\D/g, '').length < 6) {
+          resEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#F5F5F7] text-center text-[14px] text-[#6E6E73]">Nhập số điện thoại đã dùng khi đặt hàng để xác minh đơn.</div>`;
+          return;
+        }
+        resEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#F5F5F7] text-center text-[14px] text-[#6E6E73]">Đang tra cứu đơn hàng…</div>`;
+        try {
+          const result = await invokeOrderPortal({ action: 'lookup', orderId: code, phone });
+          if (!result?.ok) {
+            const message = result?.code === 'rate_limited'
+              ? 'Bạn tra cứu quá nhiều lần. Hãy thử lại sau 15 phút.'
+              : 'Không tìm thấy đơn phù hợp với mã đơn và số điện thoại.';
+            resEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#F5F5F7] text-center text-[14px] text-[#6E6E73]">${message}</div>`;
+            return;
+          }
+          order = result.order;
+        } catch (error) {
+          console.error('Order lookup failed:', error);
+          resEl.innerHTML = `<div class="p-6 rounded-2xl bg-red-50 text-center text-[14px] text-red-600">Không kết nối được máy chủ. Hãy thử lại sau.</div>`;
+          return;
+        }
+      } else {
+        order = state.orders.find(o => o.id.toUpperCase() === code);
+      }
+
+      if (!order) {
+        resEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#F5F5F7] text-center text-[14px] text-[#6E6E73]">Không tìm thấy đơn hàng phù hợp.</div>`;
+        return;
+      }
+
+      const customerDetails = isCloudOrdersEnabled()
+        ? `<div class="sm:col-span-2">Đã xác minh đơn hàng bằng số điện thoại đặt hàng. Thông tin liên hệ và địa chỉ giao hàng được ẩn trên trang tra cứu.</div>`
+        : `<div><span class="text-[#6E6E73]">Khách hàng:</span> <strong>${escapeAttr(order.customerName || '')}</strong> (${escapeAttr(order.phone || '')})</div>
+           <div class="sm:col-span-2"><span class="text-[#6E6E73]">Địa chỉ:</span> ${escapeAttr(order.address || '')}</div>`;
+      resEl.innerHTML = `
+        <div class="border border-black/[0.08] rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-black/[0.06]">
+            <div>
+              <span class="text-[12px] text-[#6E6E73]">Mã đơn hàng • ${escapeAttr(order.orderTime || order.date || '')}</span>
+              <h4 class="text-[17px] font-semibold text-[#1D1D1F] font-mono">${escapeAttr(order.id)}</h4>
+            </div>
+            <span class="px-3.5 py-1 rounded-full ${order.status === 'Đã hủy' ? 'bg-red-50 text-red-600' : 'bg-[#8B5E3C]/10 text-[#8B5E3C]'} text-[12px] font-semibold">${escapeAttr(order.status)}</span>
+          </div>
+          ${renderHorizontalStepperHTML(order.status)}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] bg-[#F5F5F7] rounded-2xl p-4">
+            ${customerDetails}
+            <div><span class="text-[#6E6E73]">Thanh toán:</span> <strong>${escapeAttr(order.paymentMethod || '')}</strong></div>
+          </div>
+          <div class="space-y-2 text-[13px]">
+            ${(order.items || []).map(i => `
+              <div class="flex justify-between py-1.5 border-b border-black/[0.04] gap-3">
+                <div>
+                  <span class="font-medium text-[#1D1D1F]">${escapeAttr(i.name || '')}</span> × ${Number(i.qty) || 0}
+                  <div class="text-[11px] text-[#6E6E73]">Màu: ${escapeAttr(i.color || '')}${i.engraving ? ` • Khắc tên: "${escapeAttr(i.engraving)}"` : ''}</div>
+                </div>
+                <span class="font-medium whitespace-nowrap">${formatVND((Number(i.price) || 0) * (Number(i.qty) || 0))}</span>
+              </div>
+            `).join('')}
+            <div class="flex justify-between pt-2 text-[15px] font-semibold text-[#1D1D1F]">
+              <span>Tổng thanh toán</span><span>${formatVND(order.total)}</span>
+            </div>
+          </div>
+          ${renderCustomerCancelBlockHTML(order, 'track')}
+        </div>
+      `;
+      lucide.createIcons({ nodes: [resEl] });
+    }
+
+    /* =====================================================================
+       8. CUSTOMER CARE: AI CHATBOT, SUPPORT/WARRANTY, FAQ
+       ===================================================================== */
+    function openChatModal() {
+      renderChatMessages();
+      openModal('chat-modal');
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = ui.chatHistory.map(m => `
+        <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-[13.5px] leading-relaxed ${
+            m.sender === 'user'
+              ? 'bg-[#8B5E3C] text-white rounded-br-sm'
+              : 'bg-[#F5F5F7] text-[#1D1D1F] rounded-bl-sm'
+          }">${m.text.replace(/\n/g, '<br/>')}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickChat(text) {
+      document.getElementById('chat-input').value = text;
+      handleChatSubmit({ preventDefault: () => {} });
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      ui.chatHistory.push({ sender: 'user', text });
+      input.value = '';
+      renderChatMessages();
+
+      setTimeout(() => {
+        const reply = generateAIReply(text.toLowerCase());
+        ui.chatHistory.push({ sender: 'ai', text: reply });
+        renderChatMessages();
+      }, 350);
+    }
+
+    function generateAIReply(q) {
+      if (q.includes('ví') || q.includes('tư vấn')) {
+        const wallets = state.products.filter(p => p.visible && p.category === 'Ví da').slice(0, 3);
+        return `Virgo hiện có các dòng ví da thủ công nổi bật:\n` +
+          wallets.map(w => `• ${w.name} (${w.leatherType}): ${formatVND(getEffectivePrice(w))}`).join('\n') +
+          `\nTất cả đều được khắc tên miễn phí và bảo hành đường chỉ trọn đời ạ!`;
+      }
+      if (q.includes('khắc')) {
+        return `Dạ có ạ! ${state.brand.name} tặng dịch vụ khắc tên cá nhân hóa (dập chìm hoặc ép nhũ vàng) hoàn toàn MIỄN PHÍ lên mọi sản phẩm. Bạn chỉ cần nhập nội dung khắc ngay tại trang chi tiết sản phẩm.`;
+      }
+      if (q.includes('bảo hành')) {
+        return `Mọi sản phẩm tại Virgo được bảo hành đường chỉ khâu tay trọn đời, bảo hành phụ kiện kim loại 24 tháng và dưỡng ẩm da miễn phí định kỳ tại Showroom ${state.brand.address}.`;
+      }
+      if (q.includes('mã') || q.includes('giảm giá') || q.includes('ưu đãi')) {
+        return `Bạn có thể áp dụng các mã ưu đãi sau trong Giỏ hàng:\n• VIRGO10: Giảm 10% toàn đơn\n• VIP200K: Giảm 200.000₫ cho đơn từ 1.500.000₫\n• FREESHIP: Miễn phí vận chuyển toàn quốc.`;
+      }
+      if (q.includes('bảo quản') || q.includes('vệ sinh')) {
+        return `Để da thật luôn bền đẹp: hạn chế tiếp xúc nước mưa/hóa chất, lau nhẹ bằng khăn cotton mềm nếu bị ẩm và để khô tự nhiên. Mỗi 3–6 tháng bạn có thể mang qua Showroom Virgo để dưỡng sáp ong miễn phí nhé!`;
+      }
+      return `Cảm ơn bạn đã nhắn tin cho ${state.brand.name}! Hiện chúng tôi có ${state.products.filter(p => p.visible).length} mẫu đồ da thủ công. Bạn cần tư vấn về Ví da, Túi xách, Khắc tên hay Chính sách bảo hành? Hoặc gọi Hotline ${state.brand.hotline} để được hỗ trợ ngay nhé!`;
+    }
+
+    function openSupportModal() {
+      switchSupportTab('form');
+      openModal('support-modal');
+    }
+
+    function switchSupportTab(tab) {
+      ui.supportTab = tab;
+      document.getElementById('sup-tab-form').className = `px-4 py-1.5 rounded-full text-[13px] font-medium ${tab === 'form' ? 'bg-white shadow-sm text-[#1D1D1F]' : 'text-[#6E6E73]'}`;
+      document.getElementById('sup-tab-list').className = `px-4 py-1.5 rounded-full text-[13px] font-medium ${tab === 'list' ? 'bg-white shadow-sm text-[#1D1D1F]' : 'text-[#6E6E73]'}`;
+      const body = document.getElementById('support-modal-body');
+
+      if (tab === 'form') {
+        const u = state.currentUser;
+        body.innerHTML = `
+          <form onsubmit="submitSupportTicket(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] text-[#6E6E73] mb-1">Họ và tên *</label>
+                <input id="sup-name" required value="${u ? u.name : ''}" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+              </div>
+              <div>
+                <label class="block text-[12px] text-[#6E6E73] mb-1">Số điện thoại / Email *</label>
+                <input id="sup-contact" required value="${u ? u.phone : ''}" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] text-[#6E6E73] mb-1">Chủ đề</label>
+                <select id="sup-topic" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:outline-none">
+                  <option>Bảo hành sản phẩm</option>
+                  <option>Khiếu nại đơn hàng</option>
+                  <option>Tư vấn chế tác</option>
+                  <option>Đổi trả</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] text-[#6E6E73] mb-1">Mã đơn hàng (nếu có)</label>
+                <input id="sup-order" placeholder="VD: VRG-123456" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] text-[#6E6E73] mb-1">Nội dung chi tiết *</label>
+              <textarea id="sup-msg" required rows="4" placeholder="Mô tả yêu cầu bảo hành hoặc câu hỏi của bạn..." class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[14px] font-medium">Gửi yêu cầu tới Virgo Atelier</button>
+          </form>
+        `;
+      } else {
+        if (!state.tickets || state.tickets.length === 0) {
+          body.innerHTML = `
+            <div class="py-12 text-center bg-[#F5F5F7] rounded-2xl">
+              <i data-lucide="inbox" class="w-8 h-8 text-[#6E6E73] mx-auto mb-2.5" stroke-width="1.5"></i>
+              <p class="text-[14px] font-medium text-[#1D1D1F]">Chưa có yêu cầu hỗ trợ nào</p>
+              <p class="text-[12.5px] text-[#6E6E73] mt-1">Khi bạn gửi yêu cầu bảo hành hoặc câu hỏi, phản hồi từ Virgo sẽ hiển thị tại đây.</p>
+            </div>
+          `;
+          lucide.createIcons({ nodes: [body] });
+          return;
+        }
+        body.innerHTML = `<div class="space-y-3">
+          ${state.tickets.map(t => `
+            <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-2 text-[13px]">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-[#1D1D1F]">${t.id} • ${t.topic}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${t.status === 'Đã phản hồi' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${t.status}</span>
+              </div>
+              <p class="text-[#6E6E73]"><strong>${t.name}:</strong> ${t.message}</p>
+              ${t.reply ? `<div class="p-3 rounded-xl bg-white border border-black/[0.05] text-[#1D1D1F]"><strong class="text-[#8B5E3C]">Virgo phản hồi:</strong> ${t.reply}</div>` : '<p class="text-[12px] italic text-[#6E6E73]">Đội ngũ CSKH đang tiếp nhận và sẽ phản hồi sớm nhất.</p>'}
+            </div>
+          `).join('')}
+        </div>`;
+      }
+    }
+
+    function submitSupportTicket(e) {
+      e.preventDefault();
+      const ticket = {
+        id: 'TK-' + Math.floor(100 + Math.random() * 900),
+        date: new Date().toISOString().split('T')[0],
+        name: document.getElementById('sup-name').value.trim(),
+        contact: document.getElementById('sup-contact').value.trim(),
+        orderId: document.getElementById('sup-order').value.trim(),
+        topic: document.getElementById('sup-topic').value,
+        message: document.getElementById('sup-msg').value.trim(),
+        status: 'Chờ xử lý',
+        reply: ''
+      };
+      state.tickets.unshift(ticket);
+      saveState();
+      showToast('Đã gửi yêu cầu hỗ trợ thành công!');
+      switchSupportTab('list');
+    }
+
+    function openFaqModal() {
+      const faqs = [
+        { q: 'Sản phẩm của Virgo có phải da thật 100% không?', a: '100% sản phẩm được chế tác từ da bò thật nguyên tấm (Full-grain) nhập khẩu từ Ý và Pháp như Veg-tan Tuscany, Pueblo, Epsom và Saffiano.' },
+        { q: 'Dịch vụ khắc tên cá nhân hóa có mất phí không?', a: 'Hoàn toàn miễn phí cho mọi đơn hàng. Bạn có thể chọn khắc tên hoặc ngày kỷ niệm tối đa 15 ký tự ngay trên trang sản phẩm.' },
+        { q: 'Thời gian giao hàng mất bao lâu?', a: 'Nội thành TP.HCM và Hà Nội từ 1–2 ngày; các tỉnh thành khác từ 2–4 ngày làm việc. Miễn phí giao hàng cho đơn từ 1.000.000₫.' },
+        { q: 'Chính sách bảo hành đường chỉ trọn đời hoạt động ra sao?', a: 'Bất cứ khi nào sản phẩm có dấu hiệu sờn chỉ hoặc cần dưỡng ẩm, đánh bóng cạnh, bạn chỉ cần mang đến Showroom hoặc gửi về xưởng Virgo để được chăm sóc miễn phí.' }
+      ];
+      document.getElementById('faq-body').innerHTML = faqs.map((f, i) => `
+        <details class="group rounded-2xl bg-[#F5F5F7] p-4" ${i === 0 ? 'open' : ''}>
+          <summary class="font-semibold text-[14px] text-[#1D1D1F] cursor-pointer list-none flex items-center justify-between">
+            <span>${f.q}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-[#6E6E73] group-open:rotate-180 transition-transform" stroke-width="1.5"></i>
+          </summary>
+          <p class="mt-2.5 text-[13.5px] text-[#6E6E73] leading-relaxed">${f.a}</p>
+        </details>
+      `).join('');
+      openModal('faq-modal');
+    }
+
+    /* =====================================================================
+       9. 7 POLICIES MODAL (HORIZONTAL TABS)
+       ===================================================================== */
+    function openPoliciesModal(index = 0) {
+      ui.activePolicyIndex = index;
+      renderPolicyModal();
+      openModal('policies-modal');
+    }
+
+    function renderPolicyModal() {
+      const tabs = document.getElementById('policy-horizontal-tabs');
+      tabs.innerHTML = state.policies.map((pol, idx) => `
+        <button onclick="ui.activePolicyIndex=${idx}; renderPolicyModal();" class="px-4 py-1.5 rounded-full text-[12px] whitespace-nowrap transition-all ${
+          ui.activePolicyIndex === idx ? 'bg-[#8B5E3C] text-white font-medium' : 'bg-white text-[#1D1D1F] hover:bg-black/[0.05]'
+        }">${idx + 1}. ${pol.title}</button>
+      `).join('');
+
+      const active = state.policies[ui.activePolicyIndex];
+      document.getElementById('policy-content-body').innerHTML = `
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C] mb-2">Chính sách Virgo Atelier</p>
+        <h2 class="text-[24px] sm:text-[28px] font-semibold text-[#1D1D1F] mb-5">${active.title}</h2>
+        <div class="text-[14.5px] text-[#1D1D1F]/85 leading-relaxed whitespace-pre-line">${active.content}</div>
+      `;
+    }
+
+    /* =====================================================================
+       10. CUSTOMER ACCOUNT MODAL (HORIZONTAL TABS + DEMO LOGIN)
+       ===================================================================== */
+    function openAccountModal(tab = 'profile') {
+      ui.accountTab = tab;
+      renderAccountModal();
+      openModal('account-modal');
+    }
+
+    function renderAccountModal() {
+      const body = document.getElementById('account-modal-body');
+      if (!state.currentUser) {
+        body.innerHTML = `
+          <div class="max-w-md mx-auto py-4">
+            <div class="text-center mb-6">
+              <h4 class="text-[22px] font-semibold text-[#1D1D1F]">Chào mừng đến với Virgo</h4>
+              <p class="text-[13px] text-[#6E6E73] mt-1">Đăng nhập để quản lý đơn hàng, sổ địa chỉ và đánh giá sản phẩm.</p>
+            </div>
+            <button onclick="loginDemoUser()" class="w-full py-3 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[14px] font-medium mb-5 transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.5"></i> Đăng nhập nhanh tài khoản Demo
+            </button>
+            <div class="relative text-center my-4"><span class="bg-white px-3 text-[12px] text-[#6E6E73] relative z-10">Hoặc đăng nhập / đăng ký</span><div class="absolute inset-x-0 top-1/2 h-[1px] bg-black/[0.08]"></div></div>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+              <input id="auth-name" type="text" placeholder="Họ và tên (khi đăng ký mới)" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+              <input id="auth-email" required type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+              <input id="auth-pass" required type="password" placeholder="Mật khẩu *" class="w-full px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+              <button type="submit" class="w-full py-2.5 rounded-full bg-[#1D1D1F] text-white text-[14px] font-medium hover:bg-black/85">Tiếp tục</button>
+            </form>
+          </div>
+        `;
+        lucide.createIcons({ nodes: [body] });
+        return;
+      }
+
+      const tabs = [
+        { id: 'profile', label: 'Thông tin cá nhân' },
+        { id: 'addresses', label: 'Sổ địa chỉ' },
+        { id: 'orders', label: 'Lịch sử đơn hàng' },
+        { id: 'wishlist', label: 'Yêu thích' },
+        { id: 'reviews', label: 'Đánh giá sản phẩm' }
+      ];
+
+      let contentHTML = '';
+      const u = state.currentUser;
+
+      if (ui.accountTab === 'profile') {
+        contentHTML = `
+          <form onsubmit="saveProfile(event)" class="space-y-4 max-w-lg">
+            <div><label class="text-[12px] text-[#6E6E73]">Họ và tên</label><input id="prof-name" value="${u.name}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div><label class="text-[12px] text-[#6E6E73]">Email</label><input id="prof-email" value="${u.email}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div><label class="text-[12px] text-[#6E6E73]">Số điện thoại</label><input id="prof-phone" value="${u.phone || ''}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div class="flex items-center gap-3 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Lưu thay đổi</button>
+              <button type="button" onclick="logoutUser()" class="px-5 py-2.5 rounded-full bg-[#F5F5F7] text-red-600 text-[13px] font-medium">Đăng xuất</button>
+            </div>
+          </form>
+        `;
+      } else if (ui.accountTab === 'addresses') {
+        contentHTML = `
+          <div class="space-y-3 mb-6">
+            ${u.addresses.map(a => `
+              <div class="p-4 rounded-2xl bg-[#F5F5F7] flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[14px] font-semibold text-[#1D1D1F]">${a.label} ${a.isDefault ? '<span class="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C]">Mặc định</span>' : ''}</div>
+                  <p class="text-[13px] text-[#6E6E73] mt-0.5">${a.detail}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${!a.isDefault ? `<button onclick="setDefaultAddress('${a.id}')" class="text-[12px] text-[#8B5E3C] hover:underline">Đặt mặc định</button>` : ''}
+                  <button onclick="deleteAddress('${a.id}')" class="text-[12px] text-red-500 hover:underline">Xóa</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <form onsubmit="addNewAddress(event)" class="p-4 rounded-2xl border border-black/[0.08] space-y-3">
+            <h5 class="text-[13px] font-semibold">Thêm địa chỉ mới</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="new-addr-label" required placeholder="Nhãn (VD: Nhà riêng)" class="px-3.5 py-2 rounded-xl bg-[#F5F5F7] text-[13px]" />
+              <input id="new-addr-detail" required placeholder="Địa chỉ chi tiết..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-[#F5F5F7] text-[13px]" />
+            </div>
+            <button type="submit" class="px-5 py-2 rounded-full bg-[#1D1D1F] text-white text-[12px] font-medium">Thêm địa chỉ</button>
+          </form>
+        `;
+      } else if (ui.accountTab === 'orders') {
+        const myOrders = state.orders.filter(o => o.email === u.email || o.phone === u.phone || u.id === 'u-demo');
+        contentHTML = myOrders.length === 0
+          ? `<div class="py-12 text-center bg-[#F5F5F7] rounded-2xl">
+              <i data-lucide="package" class="w-8 h-8 text-[#6E6E73] mx-auto mb-2.5" stroke-width="1.5"></i>
+              <p class="text-[14px] font-medium text-[#1D1D1F]">Bạn chưa có đơn hàng nào</p>
+              <p class="text-[12.5px] text-[#6E6E73] mt-1">Đơn hàng sau khi đặt sẽ hiển thị chi tiết và tiến trình giao hàng tại đây.</p>
+            </div>`
+          : `<div class="space-y-4">
+              ${myOrders.map(o => `
+                <div class="p-4 sm:p-5 rounded-2xl border border-black/[0.08] space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono font-semibold text-[14px]">${o.id} <span class="font-sans font-normal text-[12px] text-[#6E6E73]">• ${o.orderTime || o.date}</span></span>
+                    <span class="px-3 py-0.5 rounded-full ${o.status === 'Đã hủy' ? 'bg-red-50 text-red-600' : 'bg-[#8B5E3C]/10 text-[#8B5E3C]'} text-[12px] font-medium">${o.status}</span>
+                  </div>
+                  ${renderHorizontalStepperHTML(o.status)}
+                  <div class="text-[13px] text-[#6E6E73] flex flex-wrap justify-between gap-2 pt-2 border-t border-black/[0.05]">
+                    <span>${o.items.map(i => `${i.name} (x${i.qty})${i.engraving ? ` [Khắc: ${i.engraving}]` : ''}`).join(', ')}</span>
+                    <strong class="text-[#1D1D1F]">${formatVND(o.total)}</strong>
+                  </div>
+                  ${renderCustomerCancelBlockHTML(o, 'account')}
+                </div>
+              `).join('')}
+            </div>`;
+      } else if (ui.accountTab === 'wishlist') {
+        const wishProds = state.products.filter(p => state.wishlist.includes(p.id));
+        contentHTML = wishProds.length === 0
+          ? `<p class="text-[14px] text-[#6E6E73]">Chưa có sản phẩm yêu thích.</p>`
+          : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${wishProds.map(p => `
+                <div class="p-3 rounded-2xl bg-[#F5F5F7] flex items-center gap-3">
+                  <img src="${p.image}" onerror="handleImgError(this)" class="w-16 h-16 rounded-xl object-cover" />
+                  <div class="flex-1 min-w-0">
+                    <h5 class="text-[13px] font-semibold truncate">${p.name}</h5>
+                    <p class="text-[13px] text-[#8B5E3C] font-medium">${formatVND(getEffectivePrice(p))}</p>
+                    <div class="mt-1.5 flex gap-2">
+                      <button onclick="closeModal('account-modal'); openProductDetail('${p.id}');" class="text-[11px] font-medium underline">Xem</button>
+                      <button onclick="toggleWishlist('${p.id}'); renderAccountModal();" class="text-[11px] text-red-500">Bỏ thích</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+      } else if (ui.accountTab === 'reviews') {
+        contentHTML = `
+          <form onsubmit="submitCustomerReview(event)" class="space-y-4 max-w-lg">
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Chọn sản phẩm đã mua</label>
+              <select id="rev-product" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">
+                ${state.products.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Đánh giá sao</label>
+              <select id="rev-rating" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">
+                <option value="5">★★★★★ (5 sao - Tuyệt vời)</option>
+                <option value="4">★★★★☆ (4 sao - Rất tốt)</option>
+                <option value="3">★★★☆☆ (3 sao - Hài lòng)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Nhận xét của bạn *</label>
+              <textarea id="rev-comment" required rows="3" placeholder="Chia sẻ cảm nhận về chất liệu da và đường khâu..." class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Đăng đánh giá</button>
+          </form>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-[#F5F5F7] p-1 rounded-full mb-6">
+          ${tabs.map(t => `
+            <button onclick="ui.accountTab='${t.id}'; renderAccountModal();" class="px-4 py-1.5 rounded-full text-[12px] whitespace-nowrap transition-all ${
+              ui.accountTab === t.id ? 'bg-white shadow-sm text-[#1D1D1F] font-semibold' : 'text-[#6E6E73]'
+            }">${t.label}</button>
+          `).join('')}
+        </div>
+        ${contentHTML}
+      `;
+      lucide.createIcons({ nodes: [body] });
+    }
+
+    function loginDemoUser() {
+      state.currentUser = state.users[0];
+      saveState();
+      updateHeaderBadges();
+      renderAccountModal();
+      showToast('Đã đăng nhập tài khoản Demo: Nguyễn Minh Khôi');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+      let user = state.users.find(u => u.email === email);
+      if (!user) {
+        user = { id: 'u-' + Date.now(), name, email, phone: '', addresses: [] };
+        state.users.push(user);
+      }
+      state.currentUser = user;
+      saveState();
+      updateHeaderBadges();
+      renderAccountModal();
+      showToast(`Chào mừng ${user.name}!`);
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      saveState();
+      updateHeaderBadges();
+      renderAccountModal();
+      showToast('Đã đăng xuất');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.currentUser.name = document.getElementById('prof-name').value.trim();
+      state.currentUser.email = document.getElementById('prof-email').value.trim();
+      state.currentUser.phone = document.getElementById('prof-phone').value.trim();
+      saveState();
+      updateHeaderBadges();
+      showToast('Đã cập nhật thông tin cá nhân');
+    }
+
+    function addNewAddress(e) {
+      e.preventDefault();
+      state.currentUser.addresses.push({
+        id: 'addr-' + Date.now(),
+        label: document.getElementById('new-addr-label').value.trim(),
+        detail: document.getElementById('new-addr-detail').value.trim(),
+        isDefault: state.currentUser.addresses.length === 0
+      });
+      saveState();
+      renderAccountModal();
+      showToast('Đã thêm địa chỉ mới');
+    }
+
+    function setDefaultAddress(id) {
+      state.currentUser.addresses.forEach(a => a.isDefault = (a.id === id));
+      saveState();
+      renderAccountModal();
+    }
+
+    function deleteAddress(id) {
+      state.currentUser.addresses = state.currentUser.addresses.filter(a => a.id !== id);
+      saveState();
+      renderAccountModal();
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      const today = new Date();
+      const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+      state.reviews.unshift({
+        id: 'r-' + Date.now(),
+        author: state.currentUser.name,
+        rating: Number(document.getElementById('rev-rating').value),
+        date: dateStr,
+        productName: document.getElementById('rev-product').value,
+        comment: document.getElementById('rev-comment').value.trim()
+      });
+      saveState();
+      renderReviews();
+      showToast('Cảm ơn bạn đã gửi đánh giá!');
+      closeModal('account-modal');
+    }
+
+    /* =====================================================================
+       11. ADMIN DASHBOARD (100% HORIZONTAL TOP TABS, LIVE SYNC)
+       ===================================================================== */
+    async function toggleAdminMode() {
+      if (!ui.isAdmin) {
+        if (!await ensureVirgoAdminLogin()) return;
+        try {
+          await loadCloudOrders();
+        } catch (error) {
+          console.error('Không tải được đơn hàng:', error);
+          showToast('Không tải được dữ liệu đơn hàng. Kiểm tra cấu hình Supabase.', 'error');
+          return;
+        }
+        startOrderRealtimeSync();
+      } else {
+        if (orderRealtimeChannel && supabaseClient) {
+          await supabaseClient.removeChannel(orderRealtimeChannel);
+          orderRealtimeChannel = null;
+        }
+        if (supabaseClient) await supabaseClient.auth.signOut();
+      }
+
+      ui.isAdmin = !ui.isAdmin;
+      document.getElementById('storefront-view').classList.toggle('hidden', ui.isAdmin);
+      document.getElementById('admin-view').classList.toggle('hidden', !ui.isAdmin);
+      document.getElementById('admin-toggle-text').textContent = ui.isAdmin ? 'Cửa hàng' : 'Quản trị';
+      if (ui.isAdmin) {
+        renderAdminTabs();
+        renderAdminContent();
+        window.scrollTo({ top: 0 });
+      } else {
+        refreshAllStorefront();
+      }
+    }
+
+    function switchToStorefront() {
+      if (ui.isAdmin) toggleAdminMode();
+    }
+
+    function renderAdminTabs() {
+      const tabs = [
+        { id: 'overview', label: 'Tổng quan' },
+        { id: 'products', label: 'Sản phẩm' },
+        { id: 'orders', label: 'Đơn hàng' },
+        { id: 'tickets', label: 'CSKH' },
+        { id: 'policies', label: 'Chính sách' },
+        { id: 'brand', label: 'Cài đặt Thương hiệu' }
+      ];
+      document.getElementById('admin-horizontal-tabs').innerHTML = tabs.map(t => `
+        <button onclick="ui.adminTab='${t.id}'; renderAdminTabs(); renderAdminContent();" class="px-4 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all ${
+          ui.adminTab === t.id ? 'bg-white text-[#1D1D1F] font-semibold shadow-sm' : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+        }">${t.label}</button>
+      `).join('');
+    }
+
+    function renderAdminContent() {
+      const el = document.getElementById('admin-content');
+      if (ui.adminTab === 'overview') renderAdminOverview(el);
+      else if (ui.adminTab === 'products') renderAdminProducts(el);
+      else if (ui.adminTab === 'orders') renderAdminOrders(el);
+      else if (ui.adminTab === 'tickets') renderAdminTickets(el);
+      else if (ui.adminTab === 'policies') renderAdminPolicies(el);
+      else if (ui.adminTab === 'brand') renderAdminBrand(el);
+      lucide.createIcons({ nodes: [el] });
+    }
+
+    function renderAdminOverview(el) {
+      const revenue = state.orders.filter(o => o.status !== 'Đã hủy').reduce((s, o) => s + o.total, 0);
+      const pendingTickets = state.tickets.filter(t => t.status !== 'Đã phản hồi').length;
+      const activeProds = state.products.filter(p => p.visible).length;
+
+      el.innerHTML = `
+        <div class="mb-5 rounded-2xl border border-[#8B5E3C]/20 bg-white p-4">
+          <div class="text-[14px] font-semibold text-[#1D1D1F]">Chào mừng đến trang quản trị Virgo Leather</div>
+          <p class="mt-1 text-[12px] leading-relaxed text-[#6E6E73]">Để xử lý khách đặt hàng, mở mục <strong>Đơn hàng</strong>. Đơn mới nằm ở trạng thái <strong>Chờ xác nhận</strong>. Mỗi lần xử lý xong một công đoạn, bấm nút <strong>Tiến hành bước tiếp theo</strong>.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="bg-white rounded-[24px] p-6 border border-black/[0.05]">
+            <p class="text-[12px] text-[#6E6E73]">Tổng doanh thu</p>
+            <p class="mt-2 text-[26px] font-semibold text-[#1D1D1F]">${formatVND(revenue)}</p>
+          </div>
+          <div class="bg-white rounded-[24px] p-6 border border-black/[0.05]">
+            <p class="text-[12px] text-[#6E6E73]">Tổng đơn hàng</p>
+            <p class="mt-2 text-[26px] font-semibold text-[#1D1D1F]">${state.orders.length}</p>
+          </div>
+          <div class="bg-white rounded-[24px] p-6 border border-black/[0.05]">
+            <p class="text-[12px] text-[#6E6E73]">Sản phẩm đang bán</p>
+            <p class="mt-2 text-[26px] font-semibold text-[#8B5E3C]">${activeProds} / ${state.products.length}</p>
+          </div>
+          <div class="bg-white rounded-[24px] p-6 border border-black/[0.05]">
+            <p class="text-[12px] text-[#6E6E73]">Ticket CSKH chờ xử lý</p>
+            <p class="mt-2 text-[26px] font-semibold text-[#1D1D1F]">${pendingTickets}</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[24px] p-6 border border-black/[0.05] mb-6">
+          <h3 class="text-[16px] font-semibold mb-4">Phân bổ trạng thái đơn hàng</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${ORDER_STATUSES.map(st => {
+              const count = state.orders.filter(o => o.status === st).length;
+              const pct = state.orders.length ? Math.round((count / state.orders.length) * 100) : 0;
+              return `
+                <div>
+                  <div class="flex justify-between text-[12px] mb-1"><span>${st}</span><strong>${count} (${pct}%)</strong></div>
+                  <div class="h-2 rounded-full bg-[#F5F5F7] overflow-hidden"><div class="h-full bg-[#8B5E3C] rounded-full" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminProducts(el) {
+      const f = ui.adminProductFilters;
+      el.innerHTML = `
+        <div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-[12px] leading-relaxed text-emerald-900">
+          <strong>Danh mục dùng chung:</strong> sản phẩm, giá, ảnh, hiển thị và tồn kho được lưu tập trung trên Supabase.
+          ${isProductCatalogLoading ? '<div class="mt-1">Đang đồng bộ dữ liệu…</div>' : productCatalogLoadError ? '<div class="mt-1 text-red-700">Không thể tải danh mục. Hãy thử tải lại.</div>' : `<div class="mt-1">Đã tải ${state.products.length} sản phẩm.</div>`}
+        </div>
+
+        <div class="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[12px] leading-relaxed text-amber-900">
+          <strong>Lưu ý quan trọng:</strong> thay đổi sản phẩm, giá và số lượng tồn kho hiện chỉ lưu trên trình duyệt đang dùng, chưa đồng bộ sang điện thoại hoặc máy tính khác. Hãy quản lý sản phẩm trên một máy cố định và kiểm tra tồn kho trước khi xác nhận đơn.
+        </div>
+        <div class="bg-white rounded-[24px] p-6 border border-black/[0.05]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="admin-prod-search" type="text" value="${escapeAttr(f.search)}" oninput="ui.adminProductFilters.search=this.value; renderAdminProductsTableOnly();" placeholder="Tìm tên sản phẩm..." class="px-4 py-2 rounded-full bg-[#F5F5F7] text-[13px] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#8B5E3C]" />
+              <select onchange="ui.adminProductFilters.category=this.value; renderAdminProductsTableOnly();" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] text-[13px]">
+                <option value="all">Tất cả danh mục</option>
+                ${CATEGORIES.filter(c => c.id !== 'Tất cả' && c.id !== 'Ưu đãi').map(c => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}
+              </select>
+              <select onchange="ui.adminProductFilters.status=this.value; renderAdminProductsTableOnly();" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] text-[13px]">
+                <option value="all" ${f.status === 'all' ? 'selected' : ''}>Tất cả trạng thái</option>
+                <option value="in_stock" ${f.status === 'in_stock' ? 'selected' : ''}>Còn hàng</option>
+                <option value="out_of_stock" ${f.status === 'out_of_stock' ? 'selected' : ''}>Hết hàng</option>
+              </select>
+            </div>
+            <button onclick="openAdminProductModal()" class="px-5 py-2 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[13px] font-medium">+ Thêm sản phẩm mới</button>
+          </div>
+          <div id="admin-products-table-wrap"></div>
+        </div>
+      `;
+      renderAdminProductsTableOnly();
+    }
+
+    function renderAdminProductsTableOnly() {
+      const wrap = document.getElementById('admin-products-table-wrap');
+      if (!wrap) return;
+      if (isProductCatalogLoading) {
+        wrap.innerHTML = '<div class="py-12 text-center text-[13.5px] text-[#6E6E73] bg-[#F5F5F7] rounded-2xl">Đang tải danh mục từ Supabase…</div>';
+        return;
+      }
+      if (productCatalogLoadError) {
+        wrap.innerHTML = '<div class="py-12 text-center text-[13.5px] text-red-600 bg-red-50 rounded-2xl">Không tải được danh mục. Kiểm tra kết nối hoặc quyền Supabase rồi thử lại.</div>';
+        return;
+      }
+      const f = ui.adminProductFilters;
+      const list = state.products.filter(p => {
+        if (f.search && !p.name.toLowerCase().includes(f.search.toLowerCase())) return false;
+        if (f.category !== 'all' && p.category !== f.category) return false;
+        if (f.status === 'in_stock' && (p.status !== 'in_stock' || p.stock <= 0)) return false;
+        if (f.status === 'out_of_stock' && p.status === 'in_stock' && p.stock > 0) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="py-12 text-center text-[13.5px] text-[#6E6E73] bg-[#F5F5F7] rounded-2xl">Không tìm thấy sản phẩm nào khớp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[13px]">
+            <thead class="text-[#6E6E73] border-b border-black/[0.06]">
+              <tr>
+                <th class="py-3 pr-4">Sản phẩm</th>
+                <th class="py-3 px-3">Danh mục / Da</th>
+                <th class="py-3 px-3">Giá bán</th>
+                <th class="py-3 px-3">Tồn kho</th>
+                <th class="py-3 px-3">Hiển thị</th>
+                <th class="py-3 pl-3 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.05]">
+              ${list.map(p => `
+                <tr>
+                  <td class="py-3 pr-4 flex items-center gap-3 min-w-[240px]">
+                    <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" data-fallback-title="${escapeAttr(p.name)}" onerror="handleImgError(this)" class="w-11 h-11 rounded-xl object-cover bg-[#F5F5F7] shrink-0" />
+                    <span class="font-medium text-[#1D1D1F]">${p.name}</span>
+                  </td>
+                  <td class="py-3 px-3 text-[#6E6E73]">${p.category}<br/><span class="text-[11px] text-[#8B5E3C]">${p.leatherType}</span></td>
+                  <td class="py-3 px-3">
+                    <div class="font-semibold">${formatVND(getEffectivePrice(p))}</div>
+                    ${p.salePrice ? `<div class="text-[11px] line-through text-[#6E6E73]">${formatVND(p.price)}</div>` : ''}
+                  </td>
+                  <td class="py-3 px-3">${p.stock} <span class="text-[11px] ${p.stock > 0 && p.status === 'in_stock' ? 'text-emerald-600' : 'text-red-500'}">(${p.stock > 0 && p.status === 'in_stock' ? 'Còn' : 'Hết'})</span></td>
+                  <td class="py-3 px-3">
+                    <button onclick="toggleProductVisibility('${p.id}')" class="px-3 py-1 rounded-full text-[11px] font-medium ${p.visible ? 'bg-emerald-50 text-emerald-700' : 'bg-black/[0.06] text-[#6E6E73]'}">
+                      ${p.visible ? 'Đang hiện' : 'Đang ẩn'}
+                    </button>
+                  </td>
+                  <td class="py-3 pl-3 text-right whitespace-nowrap">
+                    <button onclick="openAdminProductModal('${p.id}')" class="px-3 py-1 rounded-full bg-[#F5F5F7] hover:bg-black/10 text-[12px] mr-1">Sửa</button>
+                    <button onclick="deleteProduct('${p.id}')" class="px-3 py-1 rounded-full bg-red-50 text-red-600 hover:bg-red-100 text-[12px]">Xóa</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let uploadedImageFile = null;
+    let productPreviewObjectUrl = null;
+    let clearProductImageRequested = false;
+
+    function setProductImagePreview(url) {
+      const preview = document.getElementById('ap-img-preview');
+      const empty = document.getElementById('ap-img-preview-empty');
+      if (!preview || !empty) return;
+      if (url) {
+        preview.src = url;
+        preview.classList.remove('hidden');
+        empty.classList.add('hidden');
+      } else {
+        preview.removeAttribute('src');
+        preview.classList.add('hidden');
+        empty.classList.remove('hidden');
+      }
+    }
+
+    function openAdminProductModal(id = null) {
+      const p = id ? state.products.find(x => x.id === id) : null;
+      uploadedImageFile = null;
+      clearProductImageRequested = false;
+      if (productPreviewObjectUrl) URL.revokeObjectURL(productPreviewObjectUrl);
+      productPreviewObjectUrl = null;
+      document.getElementById('admin-product-modal-title').textContent = p ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới';
+      document.getElementById('admin-product-form-body').innerHTML = `
+        <form onsubmit="saveAdminProduct(event, '${id || ''}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="text-[12px] text-[#6E6E73]">Tên sản phẩm *</label>
+              <input id="ap-name" required value="${p ? escapeAttr(p.name) : ''}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Danh mục</label>
+              <select id="ap-cat" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">
+                ${['Ví da', 'Túi xách', 'Thắt lưng', 'Dây đồng hồ', 'Bao da công nghệ'].map(c => `<option ${p && p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Loại da</label>
+              <select id="ap-leather" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">
+                ${['Veg-tan Ý', 'Epsom Pháp', 'Pueblo Ý', 'Saffiano'].map(l => `<option ${p && p.leatherType === l ? 'selected' : ''}>${l}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Giá gốc (VND) *</label>
+              <input id="ap-price" type="number" min="0" required value="${p ? p.price : ''}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Giá khuyến mãi</label>
+              <input id="ap-sale" type="number" min="0" value="${p && p.salePrice ? p.salePrice : ''}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Số lượng tồn kho</label>
+              <input id="ap-stock" type="number" min="0" required value="${p ? p.stock : 0}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" />
+            </div>
+            <div>
+              <label class="text-[12px] text-[#6E6E73]">Trạng thái</label>
+              <select id="ap-status" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">
+                <option value="in_stock" ${!p || p.status === 'in_stock' ? 'selected' : ''}>Còn hàng</option>
+                <option value="out_of_stock" ${p && p.status === 'out_of_stock' ? 'selected' : ''}>Hết hàng</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[12px] text-[#6E6E73]">Ảnh sản phẩm</label>
+              <input id="ap-img-url" type="url" value="${p ? escapeAttr(p.image) : ''}" oninput="handleProductImageUrlChange(this.value)" placeholder="Dán URL ảnh https://..." class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[13px]" />
+              <div class="mt-2 flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center px-4 py-2 rounded-full bg-[#F5F5F7] text-[12px] cursor-pointer hover:bg-black/10">
+                  Chọn ảnh từ thiết bị
+                  <input id="ap-img-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onchange="handleProductImageUpload(this)" class="hidden" />
+                </label>
+                <button type="button" onclick="clearProductImage()" class="text-[12px] text-red-600">Bỏ ảnh</button>
+                <span class="text-[11px] text-[#8E8E93]">JPG, PNG, WebP hoặc AVIF · tối đa 8 MB</span>
+              </div>
+              <div class="mt-3 rounded-2xl border border-dashed border-black/10 bg-[#FAFAFA] p-3">
+                <div id="ap-img-preview-empty" class="${p && p.image ? 'hidden' : ''} text-center text-[12px] text-[#8E8E93] py-8">Ảnh xem trước sẽ hiển thị tại đây</div>
+                <img id="ap-img-preview" src="${p ? escapeAttr(p.image) : ''}" alt="Xem trước ảnh sản phẩm" class="${p && p.image ? '' : 'hidden'} max-h-64 mx-auto rounded-xl object-contain" onerror="this.classList.add('hidden'); document.getElementById('ap-img-preview-empty').classList.remove('hidden'); document.getElementById('ap-img-preview-empty').textContent='Không tải được ảnh. Kiểm tra lại URL.'" />
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[12px] text-[#6E6E73]">Mô tả chi tiết</label>
+              <textarea id="ap-desc" rows="3" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]">${p ? escapeAttr(p.description) : ''}</textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap gap-5 text-[13px]">
+              <label class="flex items-center gap-2"><input id="ap-featured" type="checkbox" ${p && p.featured ? 'checked' : ''} class="accent-[#8B5E3C]" /> Nổi bật</label>
+              <label class="flex items-center gap-2"><input id="ap-new" type="checkbox" ${p && p.isNew ? 'checked' : ''} class="accent-[#8B5E3C]" /> Sản phẩm mới</label>
+              <label class="flex items-center gap-2"><input id="ap-visible" type="checkbox" ${p && p.visible ? 'checked' : ''} class="accent-[#8B5E3C]" /> Hiển thị trên cửa hàng</label>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal('admin-product-modal')" class="px-5 py-2.5 rounded-full bg-[#F5F5F7] text-[13px] font-medium">Hủy</button>
+            <button id="ap-save-btn" type="submit" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Lưu sản phẩm</button>
+          </div>
+        </form>
+      `;
+      openModal('admin-product-modal');
+    }
+
+    function handleProductImageUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+      if (!allowed.includes(file.type) || file.size > 8 * 1024 * 1024) {
+        input.value = '';
+        showToast('Ảnh phải là JPG, PNG, WebP hoặc AVIF và không quá 8 MB.', 'error');
+        return;
+      }
+      uploadedImageFile = file;
+      clearProductImageRequested = false;
+      document.getElementById('ap-img-url').value = '';
+      if (productPreviewObjectUrl) URL.revokeObjectURL(productPreviewObjectUrl);
+      productPreviewObjectUrl = URL.createObjectURL(file);
+      setProductImagePreview(productPreviewObjectUrl);
+    }
+
+    function handleProductImageUrlChange(value) {
+      uploadedImageFile = null;
+      clearProductImageRequested = !String(value || '').trim();
+      const fileInput = document.getElementById('ap-img-file');
+      if (fileInput) fileInput.value = '';
+      if (productPreviewObjectUrl) { URL.revokeObjectURL(productPreviewObjectUrl); productPreviewObjectUrl = null; }
+      setProductImagePreview(String(value || '').trim());
+    }
+
+    function clearProductImage() {
+      uploadedImageFile = null;
+      clearProductImageRequested = true;
+      if (productPreviewObjectUrl) { URL.revokeObjectURL(productPreviewObjectUrl); productPreviewObjectUrl = null; }
+      const fileInput = document.getElementById('ap-img-file');
+      const urlInput = document.getElementById('ap-img-url');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      setProductImagePreview('');
+    }
+
+    async function saveAdminProduct(e, id) {
+      e.preventDefault();
+      if (!supabaseClient) return showToast('Supabase chưa được cấu hình.', 'error');
+      const saveButton = document.getElementById('ap-save-btn');
+      if (saveButton) { saveButton.disabled = true; saveButton.textContent = 'Đang lưu...'; }
+      const existing = id ? state.products.find(x => x.id === id) : null;
+      let newStoragePath = null;
+      try {
+        const saleVal = document.getElementById('ap-sale').value;
+        const stock = Number(document.getElementById('ap-stock').value);
+        const price = Number(document.getElementById('ap-price').value);
+        const imageUrl = document.getElementById('ap-img-url').value.trim();
+        if (!Number.isSafeInteger(price) || price < 0 || !Number.isSafeInteger(stock) || stock < 0) {
+          throw new Error('Giá và tồn kho phải là số nguyên không âm.');
+        }
+        if (saleVal && (!Number.isSafeInteger(Number(saleVal)) || Number(saleVal) < 0 || Number(saleVal) > price)) {
+          throw new Error('Giá khuyến mãi phải hợp lệ và không cao hơn giá gốc.');
+        }
+        if (!isValidProductImageUrl(imageUrl)) throw new Error('URL ảnh không hợp lệ.');
+        const productId = id || ('p-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now()));
+        let finalImageUrl = imageUrl;
+        let finalStoragePath = existing ? existing.imageStoragePath : null;
+        if (clearProductImageRequested) { finalImageUrl = ''; finalStoragePath = null; }
+        if (uploadedImageFile) {
+          const extensionByType = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
+          const extension = extensionByType[uploadedImageFile.type];
+          newStoragePath = `products/${productId}/${Date.now()}-${crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}.${extension}`;
+          const { error: uploadError } = await supabaseClient.storage
+            .from('virgo-products')
+            .upload(newStoragePath, uploadedImageFile, { contentType: uploadedImageFile.type, upsert: false });
+          if (uploadError) throw uploadError;
+          finalImageUrl = supabaseClient.storage.from('virgo-products').getPublicUrl(newStoragePath).data.publicUrl;
+          finalStoragePath = newStoragePath;
+        } else if (!clearProductImageRequested && imageUrl && existing && imageUrl !== existing.image) {
+          finalStoragePath = null;
+        } else if (!clearProductImageRequested && !imageUrl && !uploadedImageFile) {
+          finalImageUrl = '';
+          finalStoragePath = null;
+        }
+
+        const product = {
+          id: productId,
+          name: document.getElementById('ap-name').value.trim(),
+          category: document.getElementById('ap-cat').value,
+          leatherType: document.getElementById('ap-leather').value,
+          price,
+          salePrice: saleVal ? Number(saleVal) : null,
+          stock,
+          status: stock > 0 ? document.getElementById('ap-status').value : 'out_of_stock',
+          image: finalImageUrl,
+          imageStoragePath: finalStoragePath,
+          description: document.getElementById('ap-desc').value.trim(),
+          featured: document.getElementById('ap-featured').checked,
+          isNew: document.getElementById('ap-new').checked,
+          visible: document.getElementById('ap-visible').checked,
+          colors: existing && Array.isArray(existing.colors) && existing.colors.length ? existing.colors : [
+            { name: 'Nâu Cognac', hex: '#8B5E3C' },
+            { name: 'Đen Obsidian', hex: '#1D1D1F' }
+          ],
+          dimensions: existing ? (existing.dimensions || 'Tiêu chuẩn Virgo Atelier') : 'Tiêu chuẩn Virgo Atelier',
+          rating: existing ? (existing.rating || 5) : 5
+        };
+        const row = productToCloud(product);
+        const result = id
+          ? await supabaseClient.from('products').update(row).eq('id', id).select('id').single()
+          : await supabaseClient.from('products').insert(row).select('id').single();
+        if (result.error) throw result.error;
+
+        // The product row now points to this object; a later refresh failure must not delete it.
+        newStoragePath = null;
+        if (existing && existing.imageStoragePath && existing.imageStoragePath !== finalStoragePath) {
+          await removeStoredProductImage(existing.imageStoragePath);
+        }
+        await loadProductsFromCloud({ render: false });
+        closeModal('admin-product-modal');
+        if (productPreviewObjectUrl) { URL.revokeObjectURL(productPreviewObjectUrl); productPreviewObjectUrl = null; }
+        uploadedImageFile = null;
+        clearProductImageRequested = false;
+        renderAdminContent();
+        refreshAllStorefront();
+        showToast(id ? 'Đã cập nhật sản phẩm trên hệ thống.' : 'Đã thêm sản phẩm lên hệ thống.');
+      } catch (error) {
+        if (newStoragePath) await removeStoredProductImage(newStoragePath);
+        console.error('Save product failed:', error);
+        showToast(`Không thể lưu sản phẩm: ${error.message || error}`, 'error');
+        if (saveButton) { saveButton.disabled = false; saveButton.textContent = 'Lưu sản phẩm'; }
+      }
+    }
+
+    async function toggleProductVisibility(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const { error } = await supabaseClient.from('products')
+        .update({ visible: !p.visible, updated_at: new Date().toISOString() })
+        .eq('id', id);
+      if (error) {
+        console.error('Toggle product visibility failed:', error);
+        return showToast('Không thể cập nhật trạng thái hiển thị.', 'error');
+      }
+      await loadProductsFromCloud({ render: false });
+      renderAdminContent();
+      refreshAllStorefront();
+    }
+
+    function deleteProduct(id) {
+      showConfirm('Xóa sản phẩm', 'Bạn có chắc muốn xóa sản phẩm này khỏi hệ thống?', async () => {
+        const product = state.products.find(p => p.id === id);
+        if (!product) return;
+        const { error } = await supabaseClient.from('products').delete().eq('id', id);
+        if (error) {
+          console.error('Delete product failed:', error);
+          return showToast('Không thể xóa sản phẩm. Kiểm tra quyền quản trị.', 'error');
+        }
+        if (product.imageStoragePath) await removeStoredProductImage(product.imageStoragePath);
+        await loadProductsFromCloud({ render: false });
+        renderAdminContent();
+        refreshAllStorefront();
+        showToast('Đã xóa sản phẩm khỏi hệ thống.');
+      });
+    }
+    function renderAdminOrders(el) {
+      const f = ui.adminOrderFilters;
+      const pendingCount = state.orders.filter(o => o.status === 'Chờ xác nhận').length;
+      const activeCount = state.orders.filter(o => !['Đã giao thành công', 'Đã hủy'].includes(o.status)).length;
+      const completedCount = state.orders.filter(o => o.status === 'Đã giao thành công').length;
+
+      el.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <div class="text-[12px] text-[#6E6E73]">Đơn cần xác nhận</div>
+              <div class="mt-1 text-[26px] font-semibold ${pendingCount ? 'text-[#8B5E3C]' : 'text-[#1D1D1F]'}">${pendingCount}</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <div class="text-[12px] text-[#6E6E73]">Đơn đang xử lý</div>
+              <div class="mt-1 text-[26px] font-semibold text-[#1D1D1F]">${activeCount}</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <div class="text-[12px] text-[#6E6E73]">Đã giao thành công</div>
+              <div class="mt-1 text-[26px] font-semibold text-emerald-700">${completedCount}</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#8B5E3C]/20 bg-[#8B5E3C]/[0.045] p-4 text-[12px] leading-relaxed text-[#6E6E73]">
+            <strong class="text-[#1D1D1F]">Cách xử lý đơn:</strong>
+            Mở đơn mới → bấm <strong>Tiến hành bước tiếp theo</strong> → cập nhật trạng thái cho đến khi giao xong.
+            Đơn hàng, danh mục sản phẩm và tồn kho đều được đồng bộ qua Supabase giữa các thiết bị.
+          </div>
+
+          <div class="bg-white rounded-[24px] p-4 sm:p-6 border border-black/[0.05]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-[16px] font-semibold text-[#1D1D1F]">Danh sách đơn hàng</h3>
+                <p class="mt-1 text-[12px] text-[#6E6E73]">${state.orders.length} đơn trên hệ thống</p>
+              </div>
+              <button id="admin-orders-refresh" onclick="refreshAdminOrdersNow()" class="px-4 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[12px] font-semibold disabled:opacity-50">
+                Làm mới đơn hàng
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2 mb-4">
+              <input id="admin-order-search" type="search" value="${escapeAttr(f.search)}" oninput="ui.adminOrderFilters.search=this.value; renderAdminOrdersTableOnly();" placeholder="Tìm mã đơn, tên hoặc số điện thoại…" class="w-full sm:flex-1 min-w-0 px-4 py-3 rounded-xl bg-[#F5F5F7] text-[13px] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#8B5E3C]" />
+              <select aria-label="Lọc trạng thái đơn" onchange="ui.adminOrderFilters.status=this.value; renderAdminOrdersTableOnly();" class="px-3.5 py-3 rounded-xl bg-[#F5F5F7] text-[13px]">
+                <option value="all">Tất cả trạng thái</option>
+                ${ORDER_STATUSES.map(st => `<option value="${escapeAttr(st)}" ${f.status === st ? 'selected' : ''}>${escapeAttr(st)}</option>`).join('')}
+              </select>
+              <input aria-label="Lọc theo ngày" type="date" value="${escapeAttr(f.date)}" onchange="ui.adminOrderFilters.date=this.value; renderAdminOrdersTableOnly();" class="px-3.5 py-3 rounded-xl bg-[#F5F5F7] text-[13px]" />
+              <select aria-label="Lọc theo giá trị đơn" onchange="ui.adminOrderFilters.value=this.value; renderAdminOrdersTableOnly();" class="px-3.5 py-3 rounded-xl bg-[#F5F5F7] text-[13px]">
+                <option value="all" ${f.value === 'all' ? 'selected' : ''}>Mọi giá trị</option>
+                <option value="under1m" ${f.value === 'under1m' ? 'selected' : ''}>Dưới 1 triệu</option>
+                <option value="1m-3m" ${f.value === '1m-3m' ? 'selected' : ''}>1 - 3 triệu</option>
+                <option value="over3m" ${f.value === 'over3m' ? 'selected' : ''}>Trên 3 triệu</option>
+              </select>
+            </div>
+            <div id="admin-orders-table-wrap"></div>
+          </div>
+        </div>
+      `;
+      renderAdminOrdersTableOnly();
+    }
+
+    function getNextOrderStatus(status) {
+      const next = {
+        'Chờ xác nhận': 'Đã xác nhận',
+        'Đã xác nhận': 'Đang chuẩn bị hàng',
+        'Đang chuẩn bị hàng': 'Đang giao hàng',
+        'Đang giao hàng': 'Đã giao thành công'
+      };
+      return next[status] || null;
+    }
+
+    function requestAdminOrderStatusChange(orderId, newStatus) {
+      if (newStatus === 'Đã hủy') {
+        // Khôi phục dropdown về trạng thái thật trong lúc hộp xác nhận mở.
+        renderAdminOrdersTableOnly();
+        showConfirm(
+          'Xác nhận hủy đơn hàng',
+          `Bạn sắp hủy đơn ${orderId}. Tồn kho trên thiết bị này sẽ được hoàn lại. Bạn có chắc chắn?`,
+          () => updateOrderStatus(orderId, newStatus)
+        );
+        return;
+      }
+      updateOrderStatus(orderId, newStatus);
+    }
+
+    function renderAdminOrdersTableOnly() {
+      const wrap = document.getElementById('admin-orders-table-wrap');
+      if (!wrap) return;
+      const f = ui.adminOrderFilters;
+      const search = String(f.search || '').trim().toLocaleLowerCase('vi-VN');
+      const list = [...state.orders].filter(o => {
+        const searchable = [o.id, o.customerName, o.phone, o.address]
+          .map(value => String(value || '').toLocaleLowerCase('vi-VN')).join(' ');
+        if (search && !searchable.includes(search)) return false;
+        if (f.status !== 'all' && o.status !== f.status) return false;
+        if (f.date && o.date !== f.date) return false;
+        if (f.value === 'under1m' && Number(o.total || 0) >= 1000000) return false;
+        if (f.value === '1m-3m' && (Number(o.total || 0) < 1000000 || Number(o.total || 0) > 3000000)) return false;
+        if (f.value === 'over3m' && Number(o.total || 0) <= 3000000) return false;
+        return true;
+      }).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+      if (list.length === 0) {
+        wrap.innerHTML = `
+          <div class="py-12 text-center text-[13px] text-[#6E6E73] bg-[#F5F5F7] rounded-2xl">
+            <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+            <p class="font-medium text-[#1D1D1F]">${state.orders.length ? 'Không tìm thấy đơn phù hợp' : 'Chưa có đơn hàng mới'}</p>
+            <p class="mt-1">${state.orders.length ? 'Thử bỏ bớt bộ lọc hoặc tìm bằng số điện thoại.' : 'Đơn hàng khách đặt trên website sẽ xuất hiện tại đây.'}</p>
+          </div>
+        `;
+        lucide.createIcons({ nodes: [wrap] });
+        return;
+      }
+
+      const statusClasses = {
+        'Chờ xác nhận': 'bg-amber-50 text-amber-800 border-amber-200',
+        'Đã xác nhận': 'bg-blue-50 text-blue-800 border-blue-200',
+        'Đang chuẩn bị hàng': 'bg-violet-50 text-violet-800 border-violet-200',
+        'Đang giao hàng': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        'Đã giao thành công': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        'Đã hủy': 'bg-red-50 text-red-700 border-red-200'
+      };
+
+      wrap.innerHTML = `
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+          ${list.map(o => {
+            const nextStatus = getNextOrderStatus(o.status);
+            const phoneText = String(o.phone || '');
+            const phoneLink = phoneText.replace(/[^0-9+]/g, '');
+            const items = Array.isArray(o.items) ? o.items : [];
+            const itemSummary = items.map(item => `
+              <div class="flex justify-between gap-3 py-1.5 text-[12px] border-b border-black/[0.04] last:border-0">
+                <div class="min-w-0">
+                  <div class="font-medium text-[#1D1D1F] break-words">${escapeAttr(item.name || 'Sản phẩm')}</div>
+                  <div class="text-[#6E6E73]">${escapeAttr(item.color || '')}${item.engraving ? ` · Khắc: ${escapeAttr(item.engraving)}` : ''}</div>
+                </div>
+                <div class="shrink-0 text-right text-[#6E6E73]">x${Number(item.qty) || 0}<br>${formatVND((Number(item.price) || 0) * (Number(item.qty) || 0))}</div>
+              </div>
+            `).join('');
+            return `
+              <article class="rounded-2xl border border-black/[0.07] bg-white p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-black/[0.06]">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-[14px] font-bold text-[#1D1D1F]">${escapeAttr(o.id)}</span>
+                      <button onclick="copyCoupon('${escapeAttr(o.id)}')" class="text-[11px] text-[#8B5E3C] underline">Sao chép mã</button>
+                    </div>
+                    <div class="mt-1 text-[11px] text-[#6E6E73]">${escapeAttr(o.orderTime || o.date || '')}</div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full border text-[11px] font-semibold ${statusClasses[o.status] || 'bg-[#F5F5F7] text-[#6E6E73] border-black/10'}">${escapeAttr(o.status || 'Chưa rõ trạng thái')}</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-3 text-[12px]">
+                  <div>
+                    <div class="text-[#6E6E73] mb-1">Khách hàng</div>
+                    <div class="font-semibold text-[13px] text-[#1D1D1F] break-words">${escapeAttr(o.customerName || 'Chưa có tên')}</div>
+                    <div class="mt-1 flex items-center gap-2 flex-wrap">
+                      <a href="tel:${escapeAttr(phoneLink)}" class="font-medium text-[#8B5E3C] underline">${escapeAttr(phoneText || 'Chưa có số điện thoại')}</a>
+                      ${phoneLink ? `<button onclick="copyCoupon('${escapeAttr(phoneLink)}')" class="text-[11px] text-[#6E6E73] underline">Sao chép</button>` : ''}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[#6E6E73] mb-1">Địa chỉ giao hàng</div>
+                    <div class="text-[#1D1D1F] leading-relaxed break-words">${escapeAttr(o.address || 'Chưa có địa chỉ')}</div>
+                    ${o.address ? `<button type="button" data-copy-value="${escapeAttr(o.address)}" class="mt-1 text-[11px] text-[#8B5E3C] underline">Sao chép địa chỉ</button>` : ''}
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-[#F8F8F9] px-3 py-2.5 mb-3">
+                  <div class="text-[11px] font-semibold text-[#6E6E73] mb-1.5">SẢN PHẨM (${items.length})</div>
+                  ${itemSummary || '<div class="text-[12px] text-[#6E6E73]">Không có thông tin sản phẩm.</div>'}
+                </div>
+
+                <div class="flex items-end justify-between gap-3 mb-3">
+                  <div>
+                    <div class="text-[11px] text-[#6E6E73]">Thanh toán</div>
+                    <div class="mt-0.5 text-[12px] text-[#1D1D1F]">${escapeAttr(o.paymentMethod || 'Chưa chọn')}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[11px] text-[#6E6E73]">Tổng đơn hàng</div>
+                    <div class="text-[18px] font-bold text-[#8B5E3C]">${formatVND(o.total)}</div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-black/[0.06] space-y-2">
+                  ${nextStatus ? `
+                    <button onclick="requestAdminOrderStatusChange('${escapeAttr(o.id)}', '${escapeAttr(nextStatus)}')" class="w-full px-4 py-3 rounded-xl bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[13px] font-semibold transition-colors">
+                      Tiến hành bước tiếp theo · ${escapeAttr(nextStatus)}
+                    </button>
+                  ` : `<div class="text-center text-[12px] text-[#6E6E73] py-1">${o.status === 'Đã giao thành công' ? 'Đơn đã hoàn tất.' : 'Đơn đã được hủy.'}</div>`}
+                  <details class="text-[12px]">
+                    <summary class="cursor-pointer select-none text-[#6E6E73] py-1">Tùy chọn trạng thái khác</summary>
+                    <select aria-label="Chọn trạng thái đơn hàng" onchange="requestAdminOrderStatusChange('${escapeAttr(o.id)}', this.value)" class="mt-2 w-full px-3 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.07] text-[12px]">
+                      ${ORDER_STATUSES.map(st => `<option value="${escapeAttr(st)}" ${o.status === st ? 'selected' : ''}>${escapeAttr(st)}</option>`).join('')}
+                    </select>
+                    ${o.status === 'Đã hủy' && o.cancelledBy === 'Khách hàng' ? `<div class="mt-2 text-[11px] text-red-600">Khách đã tự hủy đơn.</div>` : ''}
+                  </details>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+        <div class="pt-2 text-center text-[11px] text-[#6E6E73]">Đang hiển thị ${list.length} / ${state.orders.length} đơn hàng</div>
+      `;
+      wrap.querySelectorAll('[data-copy-value]').forEach(button => {
+        button.addEventListener('click', () => copyCoupon(button.dataset.copyValue || ''));
+      });
+      lucide.createIcons({ nodes: [wrap] });
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(x => x.id === orderId);
+      if (!order || order.status === newStatus) return;
+      if (!isCloudOrdersEnabled()) {
+        showToast('Cần kết nối Supabase để cập nhật trạng thái và tồn kho.', 'error');
+        return;
+      }
+      try {
+        const { error } = await supabaseClient.rpc('virgo_admin_update_order_status', {
+          p_order_id: orderId,
+          p_new_status: newStatus
+        });
+        if (error) throw error;
+        await Promise.all([
+          loadProductsFromCloud({ render: false }),
+          loadCloudOrders()
+        ]);
+        renderAdminContent();
+        refreshAllStorefront();
+        showToast(`Đã cập nhật đơn ${orderId} → ${newStatus}`);
+      } catch (error) {
+        console.error('Admin order status update failed:', error);
+        const message = String(error.message || error).includes('insufficient_stock')
+          ? 'Không thể khôi phục đơn: tồn kho hiện tại không đủ.'
+          : 'Không thể cập nhật đơn hàng. Kiểm tra quyền quản trị hoặc kết nối Supabase.';
+        showToast(message, 'error');
+      }
+    }
+
+    function renderAdminTickets(el) {
+      if (!state.tickets || state.tickets.length === 0) {
+        el.innerHTML = `
+          <div class="bg-white rounded-[24px] p-12 sm:p-16 border border-black/[0.05] text-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#F5F5F7] flex items-center justify-center mx-auto mb-4 text-[#6E6E73]">
+              <i data-lucide="life-buoy" class="w-6 h-6" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-[17px] font-semibold text-[#1D1D1F]">Chưa có yêu cầu CSKH nào</h3>
+            <p class="mt-1.5 text-[13.5px] text-[#6E6E73] max-w-md mx-auto">Các câu hỏi, yêu cầu bảo hành hoặc khiếu nại khách hàng gửi lên sẽ xuất hiện tại đây.</p>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="space-y-4">
+          ${state.tickets.map(t => `
+            <div class="bg-white rounded-[24px] p-6 border border-black/[0.05] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div><strong>${t.id}</strong> • ${t.name} (${t.contact}) • <span class="text-[#8B5E3C] font-medium">${t.topic}</span></div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-medium ${t.status === 'Đã phản hồi' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${t.status}</span>
+              </div>
+              <p class="text-[14px] text-[#1D1D1F] bg-[#F5F5F7] p-3.5 rounded-xl">${t.message}</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="reply-${t.id}" type="text" value="${t.reply || ''}" placeholder="Nhập phản hồi cho khách hàng..." class="flex-1 px-4 py-2.5 rounded-full bg-[#F5F5F7] text-[13px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+                <button onclick="sendTicketReply('${t.id}')" class="px-5 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Gửi phản hồi</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function sendTicketReply(id) {
+      const t = state.tickets.find(x => x.id === id);
+      const val = document.getElementById(`reply-${id}`).value.trim();
+      if (!t || !val) return;
+      t.reply = val;
+      t.status = 'Đã phản hồi';
+      saveState();
+      renderAdminContent();
+      showToast(`Đã gửi phản hồi cho ${id}`);
+    }
+
+    let adminPolicyIdx = 0;
+    function renderAdminPolicies(el) {
+      const pol = state.policies[adminPolicyIdx];
+      el.innerHTML = `
+        <div class="bg-white rounded-[24px] p-6 border border-black/[0.05] space-y-5">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+            ${state.policies.map((p, idx) => `
+              <button onclick="adminPolicyIdx=${idx}; renderAdminContent();" class="px-4 py-1.5 rounded-full text-[12px] whitespace-nowrap ${
+                adminPolicyIdx === idx ? 'bg-[#8B5E3C] text-white font-medium' : 'bg-[#F5F5F7] text-[#1D1D1F]'
+              }">${idx + 1}. ${p.title}</button>
+            `).join('')}
+          </div>
+          <div>
+            <label class="text-[12px] text-[#6E6E73]">Tiêu đề chính sách</label>
+            <input id="admin-pol-title" value="${escapeAttr(pol.title)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px] font-medium" />
+          </div>
+          <div>
+            <label class="text-[12px] text-[#6E6E73]">Nội dung chi tiết</label>
+            <textarea id="admin-pol-content" rows="10" class="w-full mt-1 px-4 py-3 rounded-xl bg-[#F5F5F7] text-[14px] leading-relaxed">${pol.content}</textarea>
+          </div>
+          <button onclick="saveAdminPolicy()" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Lưu chính sách</button>
+        </div>
+      `;
+    }
+
+    function saveAdminPolicy() {
+      state.policies[adminPolicyIdx].title = document.getElementById('admin-pol-title').value.trim();
+      state.policies[adminPolicyIdx].content = document.getElementById('admin-pol-content').value.trim();
+      saveState();
+      showToast('Đã lưu nội dung chính sách!');
+    }
+
+    function renderAdminBrand(el) {
+      const b = state.brand;
+      el.innerHTML = `
+        <div class="bg-white rounded-[24px] p-6 sm:p-8 border border-black/[0.05] max-w-2xl">
+          <h3 class="text-[18px] font-semibold mb-5">Cài đặt thông tin Thương hiệu</h3>
+          <form onsubmit="saveBrandSettings(event)" class="space-y-4">
+            <div><label class="text-[12px] text-[#6E6E73]">Tên thương hiệu</label><input id="br-name" value="${escapeAttr(b.name)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div><label class="text-[12px] text-[#6E6E73]">Slogan</label><input id="br-slogan" value="${escapeAttr(b.slogan)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-[12px] text-[#6E6E73]">Hotline</label><input id="br-hotline" value="${escapeAttr(b.hotline)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+              <div><label class="text-[12px] text-[#6E6E73]">Email</label><input id="br-email" value="${escapeAttr(b.email)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            </div>
+            <div><label class="text-[12px] text-[#6E6E73]">Địa chỉ Showroom</label><input id="br-address" value="${escapeAttr(b.address)}" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-[#F5F5F7] text-[14px]" /></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Lưu thay đổi</button>
+              <button type="button" onclick="confirmResetDefault()" class="px-5 py-2.5 rounded-full bg-red-50 text-red-600 text-[13px] font-medium hover:bg-red-100">Khôi phục dữ liệu mặc định</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveBrandSettings(e) {
+      e.preventDefault();
+      state.brand.name = document.getElementById('br-name').value.trim();
+      state.brand.shortName = state.brand.name.split(' ')[0].toUpperCase();
+      state.brand.slogan = document.getElementById('br-slogan').value.trim();
+      state.brand.hotline = document.getElementById('br-hotline').value.trim();
+      state.brand.email = document.getElementById('br-email').value.trim();
+      state.brand.address = document.getElementById('br-address').value.trim();
+      saveState();
+      syncBrandUI();
+      showToast('Đã áp dụng cài đặt thương hiệu lên toàn bộ website');
+    }
+
+    function confirmResetDefault() {
+      showConfirm('Khôi phục dữ liệu mặc định trên thiết bị này', 'Thao tác chỉ xóa dữ liệu đang lưu trong trình duyệt hiện tại. Đơn hàng đã đồng bộ lên Supabase và dữ liệu trên thiết bị khác sẽ không bị xóa.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        syncBrandUI();
+        renderAdminContent();
+        showToast('Đã đặt lại dữ liệu cục bộ. Đơn hàng online vẫn được giữ nguyên.');
+      });
+    }
+
+    /* =====================================================================
+       12. COUNTDOWN TIMER, CANCEL TICKER & CROSS-TAB REAL-TIME SYNC
+       ===================================================================== */
+    function startCountdown() {
+      let totalSeconds = 12 * 3600 + 45 * 60 + 30;
+      setInterval(() => {
+        if (totalSeconds <= 0) totalSeconds = 12 * 3600;
+        totalSeconds--;
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        const hEl = document.getElementById('cd-hours');
+        if (hEl) {
+          hEl.textContent = String(h).padStart(2, '0');
+          document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+          document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+        }
+      }, 1000);
+    }
+
+    function startCancelCountdownTicker() {
+      setInterval(() => {
+        const nodes = document.querySelectorAll('[data-cancel-countdown]');
+        if (nodes.length === 0) return;
+        let needsRefresh = false;
+        nodes.forEach(node => {
+          const orderId = node.getAttribute('data-cancel-countdown');
+          const order = state.orders.find(o => o.id === orderId);
+          const elig = getCancelEligibility(order);
+          if (elig.canCancel) {
+            node.textContent = `Còn ${formatRemainingCountdown(elig.remainingMs)} để hủy`;
+          } else {
+            needsRefresh = true;
+          }
+        });
+        if (needsRefresh) {
+          if (!document.getElementById('track-modal').classList.contains('hidden')) {
+            searchOrderTracking();
+          }
+          if (!document.getElementById('account-modal').classList.contains('hidden') && ui.accountTab === 'orders') {
+            renderAccountModal();
+          }
+        }
+      }, 1000);
+    }
+
+    function syncCrossTabUI() {
+      syncBrandUI();
+      updateHeaderBadges();
+      if (ui.isAdmin) {
+        renderAdminTabs();
+        renderAdminContent();
+      } else {
+        renderChapterNav();
+        renderFeaturedShelf();
+        renderCatalog();
+        renderNewArrivals();
+        renderReviews();
+      }
+      if (!document.getElementById('cart-drawer-overlay').classList.contains('hidden')) {
+        renderCartDrawer();
+      }
+      if (!document.getElementById('track-modal').classList.contains('hidden')) {
+        renderTrackRecentOrders();
+        if (document.getElementById('track-order-input').value.trim()) {
+          searchOrderTracking();
+        }
+      }
+      if (!document.getElementById('account-modal').classList.contains('hidden')) {
+        renderAccountModal();
+      }
+      if (!document.getElementById('support-modal').classList.contains('hidden') && ui.supportTab === 'list') {
+        switchSupportTab('list');
+      }
+      if (!document.getElementById('policies-modal').classList.contains('hidden')) {
+        renderPolicyModal();
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        syncCrossTabUI();
+      }
+    });
+
+    function refreshAllStorefront() {
+      syncBrandUI();
+      updateHeaderBadges();
+      renderChapterNav();
+      renderFeaturedShelf();
+      renderCatalog();
+      renderNewArrivals();
+      renderReviews();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!isCloudOrdersEnabled()) {
+        productCatalogLoadError = new Error('Supabase is not configured');
+        isProductCatalogLoading = false;
+        console.error('Virgo: Supabase chưa được cấu hình; không thể tải danh mục sản phẩm.');
+      } else {
+        try {
+          await loadProductsFromCloud({ render: false });
+          startProductRealtimeSync();
+        } catch (error) {
+          console.error('Virgo: Không tải được danh mục sản phẩm từ Supabase:', error);
+        }
+      }
+      refreshAllStorefront();
+      startCountdown();
+      startCancelCountdownTicker();
+    });
+  </script>
+</body>
+</html>
