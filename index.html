@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virgo Leather Handmade — Chế tác thủ công. Dấu ấn độc bản.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#FFFFFF',
+              gray: '#F5F5F7',
+              text: '#1D1D1F',
+              sub: '#6E6E73',
+              border: '#E5E5EA',
+            },
+            saddle: {
+              DEFAULT: '#8B5E3C',
+              hover: '#704A2E',
+              soft: 'rgba(139, 94, 60, 0.08)',
+            },
+          },
+          borderRadius: {
+            'apple': '24px',
+            'apple-lg': '28px',
+          },
+          transitionTimingFunction: {
+            'apple': 'cubic-bezier(0.25, 1, 0.5, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Apple HIG Base & Motion */
+    :root {
+      --apple-ease: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      color: #1D1D1F;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .glass-dock {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .apple-card {
+      transition: transform 0.45s var(--apple-ease), box-shadow 0.45s var(--apple-ease);
+    }
+    .apple-card:hover {
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.06);
+    }
+    .apple-card:hover .product-img {
+      transform: scale(1.03);
+    }
+    .product-img {
+      transition: transform 0.6s var(--apple-ease);
+    }
+    .modal-backdrop {
+      background: rgba(29, 29, 31, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .drawer-enter {
+      transition: transform 0.4s var(--apple-ease);
+    }
+    /* Custom subtle range/scroll snap */
+    .snap-x-mandatory {
+      scroll-snap-type: x mandatory;
+    }
+    .snap-start {
+      scroll-snap-align: start;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#8B5E3C]/15 selection:text-[#8B5E3C]">
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC TOP HEADER (52px) ==================== -->
+  <header id="main-header" class="sticky top-0 z-50 glass-nav border-b border-black/[0.06] transition-all duration-300">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-[52px] flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#hero" onclick="switchToStorefront(); return true;" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-6 h-6 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center text-[11px] font-semibold tracking-tight group-hover:bg-[#8B5E3C] transition-colors">V</span>
+        <span id="header-brand-name" class="text-[15px] font-semibold tracking-[0.14em] uppercase text-[#1D1D1F]">VIRGO</span>
+      </a>
+
+      <!-- Center Horizontal Navigation (Desktop) -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-7 text-[13px] font-normal text-[#1D1D1F]/80">
+        <button onclick="navigateStoreSection('catalog', 'Tất cả')" class="hover:text-[#8B5E3C] transition-colors">Cửa hàng</button>
+        <button onclick="navigateStoreSection('catalog', 'Ví da')" class="hover:text-[#8B5E3C] transition-colors">Ví da</button>
+        <button onclick="navigateStoreSection('catalog', 'Túi xách')" class="hover:text-[#8B5E3C] transition-colors">Túi xách</button>
+        <button onclick="navigateStoreSection('catalog', 'Thắt lưng')" class="hover:text-[#8B5E3C] transition-colors">Phụ kiện</button>
+        <button onclick="openPoliciesModal(0)" class="hover:text-[#8B5E3C] transition-colors">Chính sách</button>
+        <button onclick="navigateStoreSection('bento-story')" class="hover:text-[#8B5E3C] transition-colors">Giới thiệu</button>
+      </nav>
+
+      <!-- Right Utility Icons Cluster -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Search Toggle -->
+        <button onclick="toggleSearchBar()" aria-label="Tìm kiếm" class="p-2 rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors">
+          <i data-lucide="search" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+        </button>
+
+        <!-- Wishlist -->
+        <button onclick="openAccountModal('wishlist')" aria-label="Yêu thích" class="relative p-2 rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors">
+          <i data-lucide="heart" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#8B5E3C] text-white text-[10px] font-medium flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Account -->
+        <button onclick="openAccountModal('profile')" aria-label="Tài khoản" class="relative p-2 rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors flex items-center gap-1.5">
+          <span id="header-user-avatar" class="hidden w-6 h-6 rounded-full bg-[#8B5E3C] text-white text-[11px] font-semibold flex items-center justify-center">K</span>
+          <i id="header-user-icon" data-lucide="user" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+        </button>
+
+        <!-- Cart -->
+        <button onclick="openCartDrawer()" aria-label="Giỏ hàng" class="relative p-2 rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors">
+          <i data-lucide="shopping-bag" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+          <span id="cart-badge" class="hidden absolute top-1 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#1D1D1F] text-white text-[10px] font-medium flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Admin Toggle Pill -->
+        <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="ml-1 px-3.5 py-1.5 rounded-full text-[12px] font-medium border border-black/[0.12] text-[#1D1D1F] hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-all flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+          <span id="admin-toggle-text">Quản trị</span>
+        </button>
+
+        <!-- Mobile Horizontal Menu Toggle -->
+        <button onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden p-2 rounded-full text-[#1D1D1F] hover:bg-black/[0.05]">
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Drop-down Strip (No vertical sidebar) -->
+    <div id="mobile-nav-strip" class="hidden lg:hidden border-t border-black/[0.06] bg-white/95 px-4 py-2.5 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-5 text-[13px] whitespace-nowrap">
+        <button onclick="navigateStoreSection('catalog', 'Tất cả'); toggleMobileNav();" class="font-medium text-[#1D1D1F]">Cửa hàng</button>
+        <button onclick="navigateStoreSection('catalog', 'Ví da'); toggleMobileNav();" class="text-[#6E6E73]">Ví da</button>
+        <button onclick="navigateStoreSection('catalog', 'Túi xách'); toggleMobileNav();" class="text-[#6E6E73]">Túi xách</button>
+        <button onclick="navigateStoreSection('catalog', 'Thắt lưng'); toggleMobileNav();" class="text-[#6E6E73]">Phụ kiện</button>
+        <button onclick="openPoliciesModal(0); toggleMobileNav();" class="text-[#6E6E73]">Chính sách</button>
+        <button onclick="navigateStoreSection('bento-story'); toggleMobileNav();" class="text-[#6E6E73]">Giới thiệu</button>
+      </div>
+    </div>
+
+    <!-- Integrated Horizontal Slide-Down Search Bar -->
+    <div id="horizontal-search-bar" class="hidden border-t border-black/[0.06] bg-white/95">
+      <div class="max-w-[720px] mx-auto px-4 py-3 flex items-center gap-3">
+        <i data-lucide="search" class="w-4 h-4 text-[#6E6E73] shrink-0" stroke-width="1.5"></i>
+        <input id="global-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Tìm kiếm ví da Veg-tan, túi xách, dây đồng hồ, bao da MacBook..." class="w-full bg-transparent text-[14px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none" />
+        <button onclick="clearSearchAndClose()" class="text-[12px] text-[#6E6E73] hover:text-[#1D1D1F] px-2 py-1 rounded-full hover:bg-black/[0.05]">Đóng</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <div id="storefront-view">
+
+    <!-- 2. HORIZONTAL CHAPTER NAV & QUICK FILTER BAR -->
+    <div class="bg-[#F5F5F7]/80 border-b border-black/[0.05]">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <!-- Chapter Categories Horizontal Row -->
+        <div id="chapter-nav" class="flex items-center justify-start lg:justify-center gap-2 sm:gap-5 py-3 overflow-x-auto no-scrollbar">
+          <!-- Rendered via JS -->
+        </div>
+        <!-- Companion Horizontal Filter Strip -->
+        <div class="flex items-center justify-between gap-3 py-2.5 border-t border-black/[0.05] overflow-x-auto no-scrollbar text-[12px]">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[#6E6E73] font-medium flex items-center gap-1">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" stroke-width="1.5"></i> Bộ lọc:
+            </span>
+            <select id="filter-price" onchange="applyFilters()" class="bg-white border border-black/[0.08] rounded-full px-3 py-1.5 text-[#1D1D1F] focus:outline-none focus:border-[#8B5E3C] cursor-pointer">
+              <option value="all">Tất cả giá</option>
+              <option value="under1m">Dưới 1 triệu</option>
+              <option value="1m-2.5m">1 - 2.5 triệu</option>
+              <option value="over2.5m">Trên 2.5 triệu</option>
+            </select>
+            <select id="filter-leather" onchange="applyFilters()" class="bg-white border border-black/[0.08] rounded-full px-3 py-1.5 text-[#1D1D1F] focus:outline-none focus:border-[#8B5E3C] cursor-pointer">
+              <option value="all">Tất cả loại da</option>
+              <option value="Veg-tan Ý">Veg-tan Ý</option>
+              <option value="Epsom Pháp">Epsom Pháp</option>
+              <option value="Pueblo Ý">Pueblo Ý</option>
+              <option value="Saffiano">Saffiano</option>
+            </select>
+            <select id="filter-sort" onchange="applyFilters()" class="bg-white border border-black/[0.08] rounded-full px-3 py-1.5 text-[#1D1D1F] focus:outline-none focus:border-[#8B5E3C] cursor-pointer">
+              <option value="newest">Mới nhất</option>
+              <option value="bestseller">Bán chạy</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+            </select>
+            <button id="clear-filter-btn" onclick="resetAllFilters()" class="hidden px-3 py-1.5 rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C] font-medium hover:bg-[#8B5E3C]/20 transition-colors">
+              Xóa bộ lọc
+            </button>
+          </div>
+          <div id="catalog-count-label" class="text-[#6E6E73] shrink-0 hidden sm:block">Hiển thị 10 sản phẩm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. APPLE-STYLE FULL-SCREEN HERO SECTION -->
+    <section id="hero" class="bg-white pt-14 sm:pt-20 pb-12 sm:pb-16 overflow-hidden">
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
+        <p class="text-[12px] sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#8B5E3C] mb-3">Atelier Thủ Công Cao Cấp</p>
+        <h1 id="hero-brand-title" class="text-[40px] sm:text-[64px] lg:text-[76px] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1D1D1F]">
+          Virgo Leather Handmade
+        </h1>
+        <p id="hero-brand-slogan" class="mt-4 sm:mt-5 text-[18px] sm:text-[24px] font-normal text-[#6E6E73] tracking-[-0.01em] max-w-2xl mx-auto">
+          Chế tác thủ công. Dấu ấn độc bản.
+        </p>
+        <div class="mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <button onclick="navigateStoreSection('catalog', 'Tất cả')" class="px-7 py-3 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[15px] font-medium transition-all duration-300 shadow-sm">
+            Mua sắm ngay
+          </button>
+          <button onclick="navigateStoreSection('bento-story')" class="px-6 py-3 rounded-full text-[#8B5E3C] hover:bg-[#8B5E3C]/[0.06] text-[15px] font-medium transition-all flex items-center gap-1">
+            Khám phá chất liệu <i data-lucide="chevron-right" class="w-4 h-4" stroke-width="1.5"></i>
+          </button>
+        </div>
+
+        <!-- Dramatic Minimalist Centerpiece Showcase -->
+        <div class="mt-10 sm:mt-14 relative rounded-[28px] overflow-hidden bg-[#F5F5F7] aspect-[16/9] sm:aspect-[21/10] max-h-[540px] shadow-[0_24px_60px_rgba(0,0,0,0.06)]">
+          <img
+            src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?auto=format&fit=crop&w=1800&q=85"
+            alt="Virgo Leather Handmade Collection"
+            data-fallback-title="Virgo Leather Atelier"
+            onerror="handleImgError(this)"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent flex items-end p-6 sm:p-10 text-left">
+            <div class="text-white">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-medium tracking-wide uppercase mb-2">Bộ sưu tập 2026</span>
+              <p class="text-[18px] sm:text-[24px] font-medium tracking-tight">Da Veg-tan Ý nguyên tấm — Khâu tay mũi yên ngựa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED & BESTSELLERS HORIZONTAL PRODUCT SHELF -->
+    <section class="bg-[#F5F5F7] py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between mb-8 sm:mb-10 gap-4">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C] mb-1.5">Được yêu thích nhất</p>
+            <h2 class="text-[28px] sm:text-[40px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+              Tuyệt tác nổi bật. <span class="text-[#6E6E73]">Khâu tay tỉ mỉ.</span>
+            </h2>
+          </div>
+          <div class="hidden sm:flex items-center gap-2">
+            <button onclick="scrollShelf(-360)" aria-label="Trượt trái" class="w-10 h-10 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-colors">
+              <i data-lucide="chevron-left" class="w-5 h-5" stroke-width="1.5"></i>
+            </button>
+            <button onclick="scrollShelf(360)" aria-label="Trượt phải" class="w-10 h-10 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-colors">
+              <i data-lucide="chevron-right" class="w-5 h-5" stroke-width="1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="featured-shelf" class="flex gap-5 overflow-x-auto no-scrollbar snap-x-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FULL FILTERABLE CATALOG SECTION (CỬA HÀNG) -->
+    <section id="catalog" class="bg-white py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C] mb-1.5">Cửa hàng Virgo</p>
+            <h2 id="catalog-heading" class="text-[28px] sm:text-[40px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+              Tất cả chế tác đồ da.
+            </h2>
+          </div>
+          <p id="catalog-sub-info" class="text-[14px] text-[#6E6E73]">Khắc tên cá nhân hóa miễn phí cho mọi đơn hàng.</p>
+        </div>
+
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="catalog-empty" class="hidden py-20 text-center bg-[#F5F5F7] rounded-[28px]">
+          <i data-lucide="search-x" class="w-10 h-10 text-[#6E6E73] mx-auto mb-3" stroke-width="1.5"></i>
+          <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Không tìm thấy sản phẩm phù hợp</h3>
+          <p class="text-[14px] text-[#6E6E73] mt-1 mb-5">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm khác.</p>
+          <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] text-white text-[14px] font-medium hover:bg-[#704A2E] transition-colors">
+            Đặt lại tất cả bộ lọc
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BENTO GRID — BRAND STORY & CRAFTSMANSHIP (GIỚI THIỆU) -->
+    <section id="bento-story" class="bg-[#F5F5F7] py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C] mb-1.5">Nghệ thuật chế tác</p>
+          <h2 class="text-[28px] sm:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-[#1D1D1F]">
+            Vì sao Virgo khác biệt. <span class="text-[#6E6E73]">Từng đường kim, mũi chỉ.</span>
+          </h2>
+        </div>
+
+        <!-- 5 Harmonious Asymmetric Bento Tiles -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Tile 1: Veg-tan Ý (Large 7 cols) -->
+          <div class="md:col-span-7 bg-white rounded-[28px] p-8 sm:p-10 flex flex-col justify-between min-h-[300px] border border-black/[0.04]">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C] text-[12px] font-medium mb-4">
+                <i data-lucide="award" class="w-3.5 h-3.5" stroke-width="1.5"></i> Tuscany, Italy
+              </span>
+              <h3 class="text-[24px] sm:text-[30px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Da Veg-tan Ý nguyên tấm</h3>
+              <p class="mt-3 text-[15px] text-[#6E6E73] leading-relaxed max-w-lg">
+                Tuyển chọn lớp da Full-grain thuộc thảo mộc tự nhiên từ vùng Tuscany. Bề mặt giữ nguyên vân da thật và lên màu Patina bóng đẹp, sâu sắc theo thời gian sử dụng của riêng bạn.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-6 text-[13px] font-medium text-[#1D1D1F]">
+              <span>100% Full-grain</span>
+              <span class="w-1 h-1 rounded-full bg-black/20"></span>
+              <span>Thân thiện môi trường</span>
+              <span class="w-1 h-1 rounded-full bg-black/20"></span>
+              <span>Lên màu Patina tự nhiên</span>
+            </div>
+          </div>
+
+          <!-- Tile 2: Saddle Stitch (Dark Charcoal 5 cols) -->
+          <div class="md:col-span-5 bg-[#1D1D1F] text-white rounded-[28px] p-8 sm:p-10 flex flex-col justify-between min-h-[300px]">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center mb-5">
+                <i data-lucide="scissors" class="w-5 h-5 text-[#D4A373]" stroke-width="1.5"></i>
+              </div>
+              <h3 class="text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em]">Khâu tay mũi yên ngựa</h3>
+              <p class="mt-3 text-[15px] text-white/70 leading-relaxed">
+                Kỹ thuật Saddle Stitch hai kim bằng chỉ sáp lanh Pháp. Khác với may máy, nếu một mũi chỉ bị đứt, toàn bộ đường khâu vẫn khóa chặt và không bao giờ tuột.
+              </p>
+            </div>
+            <p class="mt-6 text-[12px] uppercase tracking-[0.14em] text-[#D4A373] font-medium">Saddle Stitch • Chỉ lanh Pháp</p>
+          </div>
+
+          <!-- Tile 3: Free Monogram (4 cols) -->
+          <div class="md:col-span-4 bg-white rounded-[28px] p-7 sm:p-8 flex flex-col justify-between border border-black/[0.04]">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-[#F5F5F7] flex items-center justify-center mb-4 text-[#8B5E3C]">
+                <i data-lucide="pen-tool" class="w-5 h-5" stroke-width="1.5"></i>
+              </div>
+              <h3 class="text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">Khắc tên cá nhân hóa miễn phí</h3>
+              <p class="mt-2.5 text-[14px] text-[#6E6E73] leading-relaxed">
+                Dập chìm hoặc ép nhũ vàng thủ công tên riêng, chữ ký viết tắt lên mọi sản phẩm hoàn toàn miễn phí.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F5F7] text-[12px] font-mono tracking-widest text-[#8B5E3C] w-fit">
+              VIRGO • 2026
+            </div>
+          </div>
+
+          <!-- Tile 4: Lifetime Warranty (4 cols) -->
+          <div class="md:col-span-4 bg-white rounded-[28px] p-7 sm:p-8 flex flex-col justify-between border border-black/[0.04]">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-[#F5F5F7] flex items-center justify-center mb-4 text-[#8B5E3C]">
+                <i data-lucide="shield-check" class="w-5 h-5" stroke-width="1.5"></i>
+              </div>
+              <h3 class="text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">Bảo hành đường chỉ trọn đời</h3>
+              <p class="mt-2.5 text-[14px] text-[#6E6E73] leading-relaxed">
+                Miễn phí bảo dưỡng, đánh bóng cạnh sơn, dưỡng ẩm da định kỳ hàng năm và bảo hành đường chỉ khâu tay trọn đời.
+              </p>
+            </div>
+            <button onclick="openPoliciesModal(3)" class="mt-5 text-[13px] font-medium text-[#8B5E3C] hover:underline flex items-center gap-1 w-fit">
+              Xem chính sách bảo hành <i data-lucide="chevron-right" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+            </button>
+          </div>
+
+          <!-- Tile 5: Virgo Atelier (4 cols) -->
+          <div class="md:col-span-4 bg-[#8B5E3C] text-white rounded-[28px] p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-5 h-5 text-white" stroke-width="1.5"></i>
+              </div>
+              <h3 class="text-[20px] font-semibold tracking-[-0.015em]">Xưởng thủ công Virgo Atelier</h3>
+              <p class="mt-2.5 text-[14px] text-white/85 leading-relaxed">
+                Mỗi sản phẩm được chế tác số lượng giới hạn bởi nghệ nhân da Việt Nam, hoàn thiện từ 6 đến 18 giờ tỉ mỉ trước khi trao tay bạn.
+              </p>
+            </div>
+            <p class="mt-5 text-[12px] text-white/75 font-medium">Handcrafted in Vietnam</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NEW ARRIVALS & EXCLUSIVE OFFERS -->
+    <section class="bg-white py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <!-- Offer Banner + Live Countdown + Horizontal Coupon Bar -->
+        <div class="rounded-[28px] bg-[#F5F5F7] p-6 sm:p-10 mb-14 border border-black/[0.04]">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C]">
+                <i data-lucide="gift" class="w-3.5 h-3.5" stroke-width="1.5"></i> Ưu đãi đặc quyền Atelier
+              </span>
+              <h2 class="mt-1.5 text-[26px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                Mã giảm giá & Bộ sưu tập mới.
+              </h2>
+              <p class="mt-1 text-[14px] text-[#6E6E73]">Chạm để sao chép mã và áp dụng trực tiếp trong giỏ hàng.</p>
+            </div>
+
+            <!-- Sleek Live Countdown -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="text-[12px] text-[#6E6E73] font-medium mr-1">Kết thúc sau:</span>
+              <div class="bg-white rounded-2xl px-3.5 py-2 text-center min-w-[56px] border border-black/[0.06]">
+                <div id="cd-hours" class="text-[18px] font-semibold text-[#1D1D1F] tabular-nums">12</div>
+                <div class="text-[10px] text-[#6E6E73] uppercase">Giờ</div>
+              </div>
+              <div class="bg-white rounded-2xl px-3.5 py-2 text-center min-w-[56px] border border-black/[0.06]">
+                <div id="cd-mins" class="text-[18px] font-semibold text-[#1D1D1F] tabular-nums">45</div>
+                <div class="text-[10px] text-[#6E6E73] uppercase">Phút</div>
+              </div>
+              <div class="bg-white rounded-2xl px-3.5 py-2 text-center min-w-[56px] border border-black/[0.06]">
+                <div id="cd-secs" class="text-[18px] font-semibold text-[#8B5E3C] tabular-nums">30</div>
+                <div class="text-[10px] text-[#6E6E73] uppercase">Giây</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Coupon Pill Bar -->
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 border border-black/[0.06]">
+              <div>
+                <div class="text-[14px] font-semibold text-[#1D1D1F] tracking-wide">VIRGO10</div>
+                <div class="text-[12px] text-[#6E6E73]">Giảm 10% toàn bộ đơn hàng</div>
+              </div>
+              <button onclick="copyCoupon('VIRGO10')" class="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#8B5E3C] text-white text-[12px] font-medium transition-colors shrink-0">
+                Sao chép
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 border border-black/[0.06]">
+              <div>
+                <div class="text-[14px] font-semibold text-[#1D1D1F] tracking-wide">VIP200K</div>
+                <div class="text-[12px] text-[#6E6E73]">Giảm 200.000₫ đơn từ 1.500.000₫</div>
+              </div>
+              <button onclick="copyCoupon('VIP200K')" class="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#8B5E3C] text-white text-[12px] font-medium transition-colors shrink-0">
+                Sao chép
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 border border-black/[0.06]">
+              <div>
+                <div class="text-[14px] font-semibold text-[#1D1D1F] tracking-wide">FREESHIP</div>
+                <div class="text-[12px] text-[#6E6E73]">Miễn phí giao hàng toàn quốc</div>
+              </div>
+              <button onclick="copyCoupon('FREESHIP')" class="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#8B5E3C] text-white text-[12px] font-medium transition-colors shrink-0">
+                Sao chép
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Arrivals Grid -->
+        <div class="flex items-end justify-between mb-8">
+          <h3 class="text-[24px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Ra mắt mới nhất.</h3>
+          <button onclick="navigateStoreSection('catalog', 'Ưu đãi')" class="text-[14px] font-medium text-[#8B5E3C] hover:underline flex items-center gap-1">
+            Xem tất cả ưu đãi <i data-lucide="chevron-right" class="w-4 h-4" stroke-width="1.5"></i>
+          </button>
+        </div>
+        <div id="new-arrivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER REVIEWS SECTION -->
+    <section class="bg-[#F5F5F7] py-16 sm:py-24 border-t border-black/[0.05]">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C] mb-1.5">Trải nghiệm thực tế</p>
+            <h2 class="text-[28px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">Khách hàng nói về Virgo.</h2>
+          </div>
+          <button onclick="openAccountModal('reviews')" class="px-5 py-2.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-medium text-[#1D1D1F] hover:border-[#8B5E3C] hover:text-[#8B5E3C] transition-colors w-fit">
+            Viết đánh giá của bạn
+          </button>
+        </div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. APPLE-STYLE FOOTER -->
+    <footer class="bg-[#F5F5F7] border-t border-black/[0.08] pt-12 pb-28 text-[12px] text-[#6E6E73]">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-black/[0.08]">
+          <!-- Brand & Showroom -->
+          <div>
+            <h4 id="footer-brand-name" class="text-[13px] font-semibold text-[#1D1D1F] mb-3">Virgo Leather Handmade</h4>
+            <p id="footer-brand-slogan" class="leading-relaxed mb-3">Chế tác thủ công. Dấu ấn độc bản.</p>
+            <p class="leading-relaxed"><strong class="text-[#1D1D1F] font-medium">Showroom:</strong> <span id="footer-address">28 Lý Tự Trọng, Quận 1, TP. Hồ Chí Minh</span></p>
+            <p class="mt-1"><strong class="text-[#1D1D1F] font-medium">Hotline:</strong> <span id="footer-hotline">0909 868 686</span></p>
+            <p class="mt-1"><strong class="text-[#1D1D1F] font-medium">Email:</strong> <span id="footer-email">atelier@virgoleather.vn</span></p>
+          </div>
+
+          <!-- Categories -->
+          <div>
+            <h4 class="text-[13px] font-semibold text-[#1D1D1F] mb-3">Danh mục sản phẩm</h4>
+            <ul class="space-y-2">
+              <li><button onclick="navigateStoreSection('catalog', 'Ví da')" class="hover:text-[#1D1D1F] hover:underline">Ví da thủ công</button></li>
+              <li><button onclick="navigateStoreSection('catalog', 'Túi xách')" class="hover:text-[#1D1D1F] hover:underline">Túi xách & Clutch</button></li>
+              <li><button onclick="navigateStoreSection('catalog', 'Thắt lưng')" class="hover:text-[#1D1D1F] hover:underline">Thắt lưng nguyên tấm</button></li>
+              <li><button onclick="navigateStoreSection('catalog', 'Dây đồng hồ')" class="hover:text-[#1D1D1F] hover:underline">Dây đồng hồ da</button></li>
+              <li><button onclick="navigateStoreSection('catalog', 'Bao da công nghệ')" class="hover:text-[#1D1D1F] hover:underline">Bao da công nghệ</button></li>
+            </ul>
+          </div>
+
+          <!-- 7 Policies -->
+          <div>
+            <h4 class="text-[13px] font-semibold text-[#1D1D1F] mb-3">Chính sách & Hướng dẫn</h4>
+            <ul class="space-y-2">
+              <li><button onclick="openPoliciesModal(0)" class="hover:text-[#1D1D1F] hover:underline text-left">Chính sách vận chuyển và giao nhận</button></li>
+              <li><button onclick="openPoliciesModal(1)" class="hover:text-[#1D1D1F] hover:underline text-left">Chính sách thanh toán</button></li>
+              <li><button onclick="openPoliciesModal(2)" class="hover:text-[#1D1D1F] hover:underline text-left">Chính sách đổi trả</button></li>
+              <li><button onclick="openPoliciesModal(3)" class="hover:text-[#1D1D1F] hover:underline text-left">Chính sách bảo hành</button></li>
+              <li><button onclick="openPoliciesModal(4)" class="hover:text-[#1D1D1F] hover:underline text-left">Chính sách bảo mật thông tin</button></li>
+              <li><button onclick="openPoliciesModal(5)" class="hover:text-[#1D1D1F] hover:underline text-left">Hướng dẫn mua hàng</button></li>
+              <li><button onclick="openPoliciesModal(6)" class="hover:text-[#1D1D1F] hover:underline text-left">Hướng dẫn sử dụng & bảo quản đồ da</button></li>
+            </ul>
+          </div>
+
+          <!-- Support & Social -->
+          <div>
+            <h4 class="text-[13px] font-semibold text-[#1D1D1F] mb-3">Hỗ trợ khách hàng</h4>
+            <ul class="space-y-2">
+              <li><button onclick="openTrackModal()" class="hover:text-[#1D1D1F] hover:underline">Tra cứu đơn hàng</button></li>
+              <li><button onclick="openSupportModal()" class="hover:text-[#1D1D1F] hover:underline">Gửi yêu cầu bảo hành / CSKH</button></li>
+              <li><button onclick="openFaqModal()" class="hover:text-[#1D1D1F] hover:underline">Câu hỏi thường gặp (FAQ)</button></li>
+              <li><button onclick="openChatModal()" class="hover:text-[#1D1D1F] hover:underline">Chat tư vấn AI 24/7</button></li>
+            </ul>
+            <div class="mt-4 flex items-center gap-3 text-[#1D1D1F]">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/[0.08]">Instagram</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/[0.08]">Facebook</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/[0.08]">Zalo</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
+          <p>© 2026 <span id="footer-copyright-brand">Virgo Leather Handmade</span>. Bảo lưu mọi quyền.</p>
+          <p>Chế tác thủ công tại Việt Nam.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== HORIZONTAL FLOATING UTILITY DOCK (BOTTOM CENTER PILL) ==================== -->
+    <div id="floating-utility-dock" class="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
+      <div class="glass-dock rounded-full px-2 sm:px-3 py-1.5 flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar">
+        <button onclick="openChatModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-[12px] font-medium text-[#1D1D1F] hover:bg-[#8B5E3C]/10 hover:text-[#8B5E3C] transition-colors whitespace-nowrap" title="Chat tư vấn AI">
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#8B5E3C]" stroke-width="1.5"></i>
+          <span class="hidden sm:inline">Chat tư vấn AI</span>
+        </button>
+        <span class="w-[1px] h-4 bg-black/[0.1] shrink-0"></span>
+        <button onclick="openTrackModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-[12px] font-medium text-[#1D1D1F] hover:bg-black/[0.05] transition-colors whitespace-nowrap" title="Tra cứu đơn hàng">
+          <i data-lucide="package-search" class="w-4 h-4" stroke-width="1.5"></i>
+          <span class="hidden md:inline">Tra cứu đơn hàng</span>
+        </button>
+        <span class="w-[1px] h-4 bg-black/[0.1] shrink-0"></span>
+        <button onclick="openSupportModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-[12px] font-medium text-[#1D1D1F] hover:bg-black/[0.05] transition-colors whitespace-nowrap" title="Gửi hỗ trợ / Bảo hành">
+          <i data-lucide="life-buoy" class="w-4 h-4" stroke-width="1.5"></i>
+          <span class="hidden md:inline">Hỗ trợ / Bảo hành</span>
+        </button>
+        <span class="w-[1px] h-4 bg-black/[0.1] shrink-0"></span>
+        <button onclick="openFaqModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-[12px] font-medium text-[#1D1D1F] hover:bg-black/[0.05] transition-colors whitespace-nowrap" title="Câu hỏi FAQ">
+          <i data-lucide="help-circle" class="w-4 h-4" stroke-width="1.5"></i>
+          <span class="hidden sm:inline">FAQ</span>
+        </button>
+        <span class="w-[1px] h-4 bg-black/[0.1] shrink-0"></span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-1 px-2.5 py-2 rounded-full text-[12px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.05] transition-colors whitespace-nowrap" title="Lên đầu trang">
+          <i data-lucide="arrow-up" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW (100% HORIZONTAL TOP TABS) ==================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-[#F5F5F7] pb-20">
+    <!-- Horizontal macOS-style Admin Top Bar -->
+    <div class="bg-white border-b border-black/[0.06] sticky top-[52px] z-30">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 overflow-x-auto no-scrollbar">
+          <button onclick="switchToStorefront()" class="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-black/[0.08] text-[12px] font-medium text-[#1D1D1F] flex items-center gap-1.5 shrink-0 transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5" stroke-width="1.5"></i> Về Cửa hàng
+          </button>
+          <div id="admin-horizontal-tabs" class="flex items-center gap-1 bg-[#F5F5F7] p-1 rounded-full shrink-0">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+        <div class="text-[12px] text-[#6E6E73] hidden xl:flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Đồng bộ thời gian thực với Cửa hàng
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Main Content Container -->
+    <div id="admin-content" class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-8">
+      <!-- Rendered dynamically based on active Admin tab -->
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
+  <!-- 1. Product Detail Modal (2-column Apple Layout) -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[980px] w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeModal('product-detail-modal')" class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center text-[#1D1D1F]">
+        <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+      </button>
+      <div id="product-detail-body" class="p-6 sm:p-10"></div>
+    </div>
+  </div>
+
+  <!-- 2. Slide-over Cart Drawer -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 modal-backdrop flex justify-end">
+    <div class="bg-white w-full max-w-[440px] h-full flex flex-col shadow-2xl">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Giỏ hàng của bạn</h3>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div id="cart-drawer-footer" class="p-6 border-t border-black/[0.06] bg-[#F5F5F7]/60 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 3. Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[780px] w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 sm:px-8 py-5 border-b border-black/[0.06] flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-10">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Thanh toán đơn hàng</h3>
+        <button onclick="closeModal('checkout-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="checkout-body" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- 4. Order Tracking Modal (Horizontal Stepper) -->
+  <div id="track-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[760px] w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 sm:px-8 py-5 border-b border-black/[0.06] flex items-center justify-between">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Tra cứu đơn hàng</h3>
+        <button onclick="closeModal('track-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex gap-2">
+          <input id="track-order-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();searchOrderTracking();}" placeholder="Nhập mã đơn hàng (VD: VRG-123456)" class="flex-1 px-4 py-2.5 rounded-full bg-[#F5F5F7] border border-transparent focus:border-[#8B5E3C] focus:bg-white focus:outline-none text-[14px]" />
+          <button onclick="searchOrderTracking()" class="px-6 py-2.5 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white text-[14px] font-medium transition-colors">Tra cứu</button>
+        </div>
+        <div id="track-recent-orders" class="mt-3 flex flex-wrap items-center gap-2 text-[12px] text-[#6E6E73]">
+          <!-- Rendered dynamically from state.orders -->
+        </div>
+        <div id="track-result" class="mt-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. AI Chatbot Modal -->
+  <div id="chat-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[480px] w-full h-[600px] max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between bg-[#F5F5F7]/70">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-[#8B5E3C] text-white flex items-center justify-center font-semibold text-[13px]">AI</div>
+          <div>
+            <h3 class="text-[15px] font-semibold text-[#1D1D1F]">Trợ lý Virgo Atelier</h3>
+            <p class="text-[11px] text-emerald-600 font-medium">Đang trực tuyến • Tư vấn đồ da thủ công</p>
+          </div>
+        </div>
+        <button onclick="closeModal('chat-modal')" class="w-8 h-8 rounded-full bg-white hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-white"></div>
+      <div class="px-4 py-2 border-t border-black/[0.05] flex gap-1.5 overflow-x-auto no-scrollbar bg-[#F5F5F7]/50">
+        <button onclick="sendQuickChat('Tư vấn ví da')" class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] whitespace-nowrap hover:border-[#8B5E3C]">Tư vấn ví da</button>
+        <button onclick="sendQuickChat('Khắc tên miễn phí?')" class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] whitespace-nowrap hover:border-[#8B5E3C]">Khắc tên miễn phí?</button>
+        <button onclick="sendQuickChat('Chính sách bảo hành')" class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] whitespace-nowrap hover:border-[#8B5E3C]">Chính sách bảo hành</button>
+        <button onclick="sendQuickChat('Mã giảm giá')" class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] whitespace-nowrap hover:border-[#8B5E3C]">Mã giảm giá</button>
+        <button onclick="sendQuickChat('Cách bảo quản da')" class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] whitespace-nowrap hover:border-[#8B5E3C]">Cách bảo quản da</button>
+      </div>
+      <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-black/[0.06] flex gap-2">
+        <input id="chat-input" type="text" placeholder="Nhập câu hỏi của bạn..." class="flex-1 px-4 py-2.5 rounded-full bg-[#F5F5F7] text-[14px] focus:outline-none focus:ring-1 focus:ring-[#8B5E3C]" />
+        <button type="submit" class="w-10 h-10 rounded-full bg-[#8B5E3C] hover:bg-[#704A2E] text-white flex items-center justify-center shrink-0">
+          <i data-lucide="send" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Support / Warranty Modal -->
+  <div id="support-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[640px] w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Hỗ trợ, Bảo hành & Khiếu nại</h3>
+        <button onclick="closeModal('support-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="flex gap-2 bg-[#F5F5F7] p-1 rounded-full mb-6 w-fit">
+          <button id="sup-tab-form" onclick="switchSupportTab('form')" class="px-4 py-1.5 rounded-full text-[13px] font-medium bg-white shadow-sm text-[#1D1D1F]">Gửi yêu cầu mới</button>
+          <button id="sup-tab-list" onclick="switchSupportTab('list')" class="px-4 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73]">Xem phản hồi từ Virgo</button>
+        </div>
+        <div id="support-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. FAQ Accordion Modal -->
+  <div id="faq-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[680px] w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Câu hỏi thường gặp (FAQ)</h3>
+        <button onclick="closeModal('faq-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="faq-body" class="p-6 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 8. 7 Policies Editorial Modal (Horizontal Policy Nav) -->
+  <div id="policies-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[880px] w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Chính sách & Hướng dẫn Virgo</h3>
+        <button onclick="closeModal('policies-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <!-- Horizontal Policy Tabs -->
+      <div id="policy-horizontal-tabs" class="px-6 py-3 bg-[#F5F5F7] border-b border-black/[0.06] flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
+      <div id="policy-content-body" class="p-6 sm:p-10 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 9. Customer Account Modal (Horizontal Tabs) -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[820px] w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Tài khoản khách hàng</h3>
+        <button onclick="closeModal('account-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="account-modal-body" class="p-6 sm:p-8 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 10. Admin Add/Edit Product Modal -->
+  <div id="admin-product-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[720px] w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-5 border-b border-black/[0.06] flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-10">
+        <h3 id="admin-product-modal-title" class="text-[18px] font-semibold text-[#1D1D1F]">Thêm sản phẩm mới</h3>
+        <button onclick="closeModal('admin-product-modal')" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="admin-product-form-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- Supabase admin sign-in -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-[65] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[24px] max-w-[420px] w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-[18px] font-semibold text-[#1D1D1F]">Đăng nhập quản trị</h3>
+        <button type="button" onclick="cancelAdminLogin()" class="w-8 h-8 rounded-full bg-[#F5F5F7] flex items-center justify-center" aria-label="Đóng">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-[13px] text-[#6E6E73] mb-5">Chỉ tài khoản được cấp quyền mới xem được đơn hàng Virgo.</p>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="virgo-admin-email" class="block text-[12px] font-medium mb-1.5">Email quản trị</label>
+          <input id="virgo-admin-email" type="email" autocomplete="username" required class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] text-[14px] outline-none focus:ring-2 focus:ring-[#8B5E3C]" placeholder="admin@example.com" />
+        </div>
+        <div>
+          <label for="virgo-admin-password" class="block text-[12px] font-medium mb-1.5">Mật khẩu</label>
+          <input id="virgo-admin-password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] text-[14px] outline-none focus:ring-2 focus:ring-[#8B5E3C]" placeholder="Mật khẩu Supabase" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="cancelAdminLogin()" class="flex-1 px-4 py-3 rounded-full bg-[#F5F5F7] text-[13px] font-medium">Hủy</button>
+          <button type="submit" class="flex-1 px-4 py-3 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Custom Confirm Dialog (No native confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-[24px] max-w-[400px] w-full p-6 shadow-2xl text-center">
+      <h4 id="confirm-title" class="text-[17px] font-semibold text-[#1D1D1F]">Xác nhận thao tác</h4>
+      <p id="confirm-message" class="mt-2 text-[14px] text-[#6E6E73]"></p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button onclick="closeModal('confirm-modal')" class="px-5 py-2 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium hover:bg-black/10">Hủy</button>
+        <button id="confirm-ok-btn" class="px-5 py-2 rounded-full bg-[#8B5E3C] text-white text-[13px] font-medium hover:bg-[#704A2E]">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple-Style Toast Notification -->
+  <div id="toast-container" class="fixed top-16 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Supabase client for shared online orders -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    /* =====================================================================
+       1. DEFAULT DATA & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = 'virgo_leather_state_v3';
+    // Điền URL và anon/publishable key của project Supabase tại đây trước khi deploy.
+    // Tuyệt đối KHÔNG đưa service_role key vào website.
+    const SUPABASE_URL = 'https://dlyonnkgyspjqcdbtosv.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_JPUfXhQ6MfsWzaTImpbM5Q_3FFb9CbM';
+    const SUPABASE_CONFIGURED =
+      /^https:\/\//.test(SUPABASE_URL) &&
+      !SUPABASE_URL.includes('YOUR_') &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes('YOUR_') &&
+      Boolean(window.supabase && window.supabase.createClient);
+    const supabaseClient = SUPABASE_CONFIGURED
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        })
+      : null;
+    let orderRealtimeChannel = null;
+    let adminLoginPromiseResolver = null;
+    let localOrdersMigrationAttempted = false;
+    const CANCEL_WINDOW_MS = 30 * 60 * 1000;
+    const ORDER_STATUSES = [
+      'Chờ xác nhận',
+      'Đã xác nhận',
+      'Đang chuẩn bị hàng',
+      'Đang giao hàng',
+      'Đã giao thành công',
+      'Đã hủy'
+    ];
+
+    const CATEGORIES = [
+      { id: 'Tất cả', label: 'Tất cả', icon: 'layout-grid' },
+      { id: 'Ví da', label: 'Ví da', icon: 'wallet' },
+      { id: 'Túi xách', label: 'Túi xách', icon: 'briefcase' },
+      { id: 'Thắt lưng', label: 'Thắt lưng', icon: 'minus' },
+      { id: 'Dây đồng hồ', label: 'Dây đồng hồ', icon: 'watch' },
+      { id: 'Bao da công nghệ', label: 'Bao da công nghệ', icon: 'laptop' },
+      { id: 'Ưu đãi', label: 'Ưu đãi', icon: 'tag' }
+    ];
+
+    const DEFAULT_STATE = {
+      brand: {
+        name: 'Virgo Leather Handmade',
+        shortName: 'VIRGO',
+        slogan: 'Chế tác thủ công. Dấu ấn độc bản.',
+        hotline: '0909 868 686',
+        email: 'atelier@virgoleather.vn',
+        address: '28 Lý Tự Trọng, Quận 1, TP. Hồ Chí Minh'
+      },
+      products: [
+        {
+          id: 'p1',
+          name: 'Ví Da Gập Đôi Virgo Classic Bifold',
+          category: 'Ví da',
+          leatherType: 'Veg-tan Ý',
+          price: 1250000,
+          salePrice: 980000,
+          stock: 18,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: false,
+          colors: [
+            { name: 'Nâu Cognac', hex: '#8B5E3C' },
+            { name: 'Đen Obsidian', hex: '#1D1D1F' },
+            { name: 'Nâu Espresso', hex: '#4A3222' }
+          ],
+          image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80',
+          description: 'Chế tác hoàn toàn thủ công từ da Veg-tan Ý nguyên tấm, khâu tay mũi yên ngựa với chỉ lanh Pháp. Thiết kế 6 ngăn thẻ, 2 ngăn tiền phẳng tối giản, càng dùng càng lên màu Patina bóng đẹp.',
+          dimensions: '11.5 x 9.2 x 1.4 cm',
+          rating: 5.0
+        },
+        {
+          id: 'p2',
+          name: 'Ví Đựng Thẻ Minimalist Cardholder',
+          category: 'Ví da',
+          leatherType: 'Epsom Pháp',
+          price: 690000,
+          salePrice: null,
+          stock: 25,
+          status: 'in_stock',
+          visible: true,
+          featured: false,
+          isNew: true,
+          colors: [
+            { name: 'Xám Etoupe', hex: '#8E887E' },
+            { name: 'Nâu Gold', hex: '#A67449' },
+            { name: 'Xanh Navy', hex: '#1E2D40' }
+          ],
+          image: 'https://images.unsplash.com/photo-1606503825008-909a67e63c3d?auto=format&fit=crop&w=900&q=80',
+          description: 'Siêu mỏng nhẹ chuẩn phong cách tối giản. Sử dụng da Epsom Pháp chống trầy xước, giữ phom dáng hoàn hảo với 4 khe thẻ và 1 ngăn giữa đựng tiền gấp.',
+          dimensions: '10.2 x 7.5 x 0.6 cm',
+          rating: 4.9
+        },
+        {
+          id: 'p3',
+          name: 'Ví Dài Cầm Tay Heritage Long Wallet',
+          category: 'Ví da',
+          leatherType: 'Pueblo Ý',
+          price: 1850000,
+          salePrice: 1590000,
+          stock: 12,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: false,
+          colors: [
+            { name: 'Nâu Tobacco', hex: '#7A4E2D' },
+            { name: 'Xanh Olive', hex: '#4B5540' },
+            { name: 'Đen Charcoal', hex: '#262628' }
+          ],
+          image: 'https://images.unsplash.com/photo-1559563458-527698bf5295?auto=format&fit=crop&w=900&q=80',
+          description: 'Dòng ví dài cao cấp từ da Pueblo Ý có bề mặt nhám nghệ thuật độc đáo. Sức chứa 10 thẻ, ngăn tiền thẳng và ngăn khóa kéo đồng YKK Excella mượt mà.',
+          dimensions: '19.5 x 9.5 x 1.8 cm',
+          rating: 5.0
+        },
+        {
+          id: 'p4',
+          name: 'Túi Đeo Chéo Messenger Artisan',
+          category: 'Túi xách',
+          leatherType: 'Veg-tan Ý',
+          price: 4600000,
+          salePrice: 3950000,
+          stock: 7,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: false,
+          colors: [
+            { name: 'Nâu Saddle', hex: '#8B5E3C' },
+            { name: 'Đen Classic', hex: '#1D1D1F' }
+          ],
+          image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
+          description: 'Túi đeo chéo thủ công vừa vặn iPad Pro 11" và sổ tay. Phụ kiện khóa đồng đúc nguyên khối, dây đeo điều chỉnh linh hoạt và đệm vai êm ái.',
+          dimensions: '29 x 22 x 8 cm',
+          rating: 5.0
+        },
+        {
+          id: 'p5',
+          name: 'Túi Tote Công Sở Minimalist Leather Tote',
+          category: 'Túi xách',
+          leatherType: 'Saffiano',
+          price: 5200000,
+          salePrice: null,
+          stock: 9,
+          status: 'in_stock',
+          visible: true,
+          featured: true,
+          isNew: true,
+          colors: [
+            { name: 'Đen Matte', hex: '#1D1D1F' },
+            { name: 'Be Kem', hex: '#D6C7B2' },
+            { name: 'Nâu Taupe', hex: '#8C7A6B' }
+          ],
+          image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
