@@ -3369,35 +3369,59 @@
     /* =====================================================================
        11. ADMIN DASHBOARD (100% HORIZONTAL TOP TABS, LIVE SYNC)
        ===================================================================== */
-    async function toggleAdminMode() {
-      if (!ui.isAdmin) {
-        if (!await ensureVirgoAdminLogin()) return;
-        try {
-          await loadCloudOrders();
-        } catch (error) {
-          console.error('Không tải được đơn hàng:', error);
-          showToast('Không tải được dữ liệu đơn hàng. Kiểm tra cấu hình Supabase.', 'error');
-          return;
-        }
-        startOrderRealtimeSync();
-      } else {
-        if (orderRealtimeChannel && supabaseClient) {
-          await supabaseClient.removeChannel(orderRealtimeChannel);
-          orderRealtimeChannel = null;
-        }
-        if (supabaseClient) await supabaseClient.auth.signOut();
-      }
+    let isAdminTransitioning = false;
 
-      ui.isAdmin = !ui.isAdmin;
-      document.getElementById('storefront-view').classList.toggle('hidden', ui.isAdmin);
-      document.getElementById('admin-view').classList.toggle('hidden', !ui.isAdmin);
-      document.getElementById('admin-toggle-text').textContent = ui.isAdmin ? 'Cửa hàng' : 'Quản trị';
-      if (ui.isAdmin) {
-        renderAdminTabs();
-        renderAdminContent();
-        window.scrollTo({ top: 0 });
-      } else {
-        refreshAllStorefront();
+    async function toggleAdminMode() {
+      // Prevent overlapping login/logout transitions and duplicate credential prompts.
+      if (isAdminTransitioning) return;
+      isAdminTransitioning = true;
+      const toggle = document.getElementById('admin-toggle-text');
+      try {
+        if (!ui.isAdmin) {
+          if (!await ensureVirgoAdminLogin()) return;
+          try {
+            await loadCloudOrders();
+          } catch (error) {
+            console.error('Không tải được đơn hàng:', error);
+            showToast('Không tải được dữ liệu đơn hàng. Kiểm tra cấu hình Supabase.', 'error');
+            return;
+          }
+          startOrderRealtimeSync();
+        } else {
+          if (orderRealtimeChannel && supabaseClient) {
+            const channel = orderRealtimeChannel;
+            orderRealtimeChannel = null;
+            const removeStatus = await supabaseClient.removeChannel(channel);
+            if (removeStatus === 'error') {
+              console.warn('Could not cleanly remove order realtime channel.');
+            }
+          }
+          if (supabaseClient) {
+            const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+            if (signOutError) {
+              console.error('Local Admin sign-out failed:', signOutError);
+              showToast('Không đăng xuất được phiên trên thiết bị này. Vui lòng thử lại.', 'error');
+              return;
+            }
+          }
+        }
+
+        ui.isAdmin = !ui.isAdmin;
+        document.getElementById('storefront-view').classList.toggle('hidden', ui.isAdmin);
+        document.getElementById('admin-view').classList.toggle('hidden', !ui.isAdmin);
+        if (toggle) toggle.textContent = ui.isAdmin ? 'Cửa hàng' : 'Quản trị';
+        if (ui.isAdmin) {
+          renderAdminTabs();
+          renderAdminContent();
+          window.scrollTo({ top: 0 });
+        } else {
+          refreshAllStorefront();
+        }
+      } catch (error) {
+        console.error('Admin mode transition failed:', error);
+        showToast('Không thể chuyển chế độ quản trị. Vui lòng thử lại.', 'error');
+      } finally {
+        isAdminTransitioning = false;
       }
     }
 
