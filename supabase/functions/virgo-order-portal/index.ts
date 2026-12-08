@@ -8,6 +8,7 @@ const PUBLISHABLE_KEY = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_K
 
 const allowedOrigins = new Set([
   "https://virgoleather.netlify.app",
+  "https://virgo-leather.netlify.app",
   "https://virgo-leather-test.netlify.app",
   "http://localhost:8888",
   "http://localhost:5500",
